@@ -14,30 +14,30 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body.bare .sc-bar { display: none; } body.bare { overflow: hidden; }
-body { background: var(--background, var(--sc-bg)); color: var(--foreground, var(--sc-ink)); font: 14px/1.4 "Geist", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { background: var(--background, var(--sc-bg)); color: var(--foreground, var(--sc-ink)); font: 14px/1.4 "Figtree", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 .sc-bar { position: sticky; top: 0; z-index: 100; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 12px 18px; background: var(--background, var(--sc-bg)); border-bottom: 1px solid var(--border, var(--sc-line)); }
-.sc-bar h1 { font: 650 15px "Geist", sans-serif; margin: 0; letter-spacing: -.01em; }
+.sc-bar h1 { font: 650 15px "Figtree", sans-serif; margin: 0; letter-spacing: -.01em; }
 .sc-bar h1 span { color: var(--muted-foreground, var(--sc-ink2)); font-weight: 500; }
 .sc-sp { flex: 1; }
 .sc-grp { display: flex; align-items: center; gap: 8px; }
 .sc-grp > b { font: 500 11px "Geist Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--muted-foreground, var(--sc-ink2)); }
 .sc-seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: var(--card, var(--sc-card)); box-shadow: inset 0 0 0 1px var(--border, var(--sc-line)); }
-.sc-seg button { border: 0; background: none; font: 550 13px "Geist", sans-serif; color: var(--muted-foreground, var(--sc-ink2)); padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+.sc-seg button { border: 0; background: none; font: 550 13px "Figtree", sans-serif; color: var(--muted-foreground, var(--sc-ink2)); padding: 6px 12px; border-radius: 999px; cursor: pointer; }
 .sc-seg button.on { background: var(--foreground, var(--sc-on)); color: var(--background, var(--sc-on-ink)); }
 .sc-sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 6px; vertical-align: -1px; }
 /* option A: rail + stage */
 .sc-a { display: grid; grid-template-columns: 210px 1fr; min-height: calc(100vh - 60px); }
 .sc-rail { padding: 16px 10px; border-right: 1px solid var(--border, var(--sc-line)); position: sticky; top: 58px; align-self: start; max-height: calc(100vh - 60px); overflow: auto; }
 .sc-rail h4 { margin: 14px 10px 6px; font: 500 11px "Geist Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--muted-foreground, var(--sc-ink2)); }
-.sc-rail button { display: block; width: 100%; text-align: left; border: 0; background: none; font: 500 14px "Geist", sans-serif; color: inherit; padding: 8px 10px; border-radius: 10px; cursor: pointer; }
+.sc-rail button { display: block; width: 100%; text-align: left; border: 0; background: none; font: 500 14px "Figtree", sans-serif; color: inherit; padding: 8px 10px; border-radius: 10px; cursor: pointer; }
 .sc-rail button.on { background: var(--card, var(--sc-card)); box-shadow: 0 0 0 1px var(--border, var(--sc-line)); font-weight: 650; }
 .sc-stage { padding: 18px 22px 50vh; display: flex; flex-direction: column; gap: 44px; }
 .sc-row { scroll-margin-top: 72px; }
 .sc-pair { display: flex; gap: 22px; align-items: flex-start; }
 .sc-note { color: var(--muted-foreground, var(--sc-ink2)); margin: 0 0 14px; max-width: 900px; }
 .sc-note b { color: var(--foreground, var(--sc-ink)); }
-.sc-row h2 { font: 650 17px "Geist", sans-serif; margin: 0 0 4px; letter-spacing: -.01em; }
-.sc-row p { margin: 0 0 12px; color: var(--muted-foreground, var(--sc-ink2)); }
+.sc-row h2 { font: 650 17px "Figtree", sans-serif; margin: 0 0 4px; letter-spacing: -.01em; }
+.sc-row > p { margin: 0 0 12px; color: var(--muted-foreground, var(--sc-ink2)); }
 /* frames */
 figure.fr { margin: 0; flex: none; }
 figure.fr figcaption { font: 500 11.5px "Geist Mono", monospace; color: var(--muted-foreground, var(--sc-ink2)); margin: 0 0 7px; letter-spacing: .02em; }
@@ -54,7 +54,7 @@ figure.fr figcaption { font: 500 11.5px "Geist Mono", monospace; color: var(--mu
 .sc-t th { text-align: left; font: 500 11px "Geist Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--muted-foreground, var(--sc-ink2)); padding: 0 12px; }
 .sc-t td { vertical-align: top; padding: 0 12px; }
 .sc-t td:first-child { width: 190px; }
-.sc-t td:first-child b { display: block; font: 650 15px "Geist", sans-serif; }
+.sc-t td:first-child b { display: block; font: 650 15px "Figtree", sans-serif; }
 .sc-t td:first-child span { display: block; color: var(--muted-foreground, var(--sc-ink2)); font-size: 13px; margin-top: 4px; line-height: 1.45; }
 .cx-cell { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
 /* ---------- Contoso: app-level layout (the app's own CSS, built from tokens) ---------- */
@@ -190,9 +190,9 @@ const ring = (p, big) => { const r = big ? 11 : 7.5, c = 2 * Math.PI * r, z = bi
 /* the sections pattern (2026-11-15): 2 to 4 places in a frosted pill + the avatar's menu; each frame gets its own menu id */
 let mid = 0;
 const sections = on => `<nav class="oq-sections" aria-label="Sections">${["Plan", "Book", "Family"].map((t, i) => `<a href="#${t.toLowerCase()}"${i === on ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`;
-const account = () => { const id = `acct-${++mid}`; return `<div class="oq-account"><button data-oq-menu aria-haspopup="menu" aria-expanded="false" aria-controls="${id}" aria-label="Maya Silva: account menu"><span class="avatar" style="background:var(--oq-data-1)">MS</span></button>
+const account = () => { const id = `acct-${++mid}`; return `<div class="oq-account"><button data-oq-menu aria-haspopup="menu" aria-expanded="false" aria-controls="${id}" aria-label="Maya Silva: account menu"><span class="avatar" style="--c:var(--oq-data-1)">MS</span></button>
   <div class="menu" role="menu" id="${id}" aria-label="Account" hidden><div class="lab">Maya Silva</div><button class="mi" role="menuitem" tabindex="-1">${ic("users")}Your family</button><button class="mi" role="menuitem" tabindex="-1">${ic("gear")}Settings</button><hr><button class="mi" role="menuitem" tabindex="-1">${ic("key")}Sign out</button></div></div>`; };
-const av = (t, c) => `<span class="avatar" style="background:var(--oq-data-${c})">${t}</span>`;
+const av = (t, c) => `<span class="avatar" style="--c:var(--oq-data-${c})">${t}</span>`;
 const ph = (h, sub, acts = "") => `<div class="ph"><div><h1>${h}</h1><div class="sub">${sub}</div></div><span class="sp"></span><div class="acts">${acts}</div></div>`;
 
 /* ---------- Contoso screens ---------- */

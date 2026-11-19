@@ -2,6 +2,14 @@
 
 All notable changes to omxqua. Versions follow [semver](https://semver.org); each release is a git tag.
 
+## Unreleased
+- **Figtree replaces Geist as the sans** (owner, 2026-11-18, after the Impeccable trial in `docs/design/impeccable-trial.md`: Geist had become the face of every AI-built UI). `--oq-font` is `"Figtree"`, self-hosted (`fonts/figtree-variable.woff2`, SIL OFL 1.1). Geist Mono stays the mono. The Geist face is still declared for apps that name it directly.
+- **No overshoot outside taps:** `--oq-spring-slow` is now critically damped (it overshot by 16%). Only `--oq-spring-fast` overshoots, by 2%.
+- **The layer list loses its coloured stripe:** `.lp-layer.top` is a flat 10% tint of its colour with a tinted outline, and the small label is the layer colour pulled toward ink (it was 4.3:1 on the dark tint).
+- **Avatars are tonal:** set the colour with `--c` (`style="--c:var(--oq-data-1)"`). An 18% tint with initials pulled toward ink by `--oq-avatar-mix` (55%; 45% in Playground Light). White initials on light data colours fell to 1.4:1.
+- Showcase: its page paragraph style (`.sc-row > p`) no longer reaches into the mock apps (a dialog and glass prose read 2.3 to 2.8:1). Chrome set in Figtree.
+- Tests: `tests/taste.test.cjs` (font, springs, stripe, the showcase leak, the avatar API); `tests/contrast.test.cjs` checks avatar initials 4.5:1 in every family, skin and theme.
+
 ## v0.1.8 · 2026-11-15
 - **Restrained glass** (owner, 2026-11-15, from GitAway's v2: "I like the restrained glass effect on the cards"): `.oq-sky` draws a soft sky gradient (`--oq-sky-1..3`, Light and Night) and `.oq-glass` frosts a card over it (`surface-1` at `--oq-glass-card-mix` 62% / 80%, `--oq-glass-card-blur` 22 px with saturate, a hairline light border `--oq-glass-line`, `shadow-2`). Off a sky it is an ordinary opaque card; a glass card inside glass or the pill is solid; `.oq-glass.prose` (`--oq-glass-prose-mix` 90% / 92%) holds reading text; solid under `prefers-reduced-transparency` or without blur. Frosted rules are root-level, so a skin's card rule (Crayon, Azulejo Light) can't turn them opaque. Rules in LANGUAGE.md (Texture), markup in AGENTS §3.
 - **Sections pill and avatar menu** (Pattern: Sections, for apps with 2 to 4 places): `.oq-sections` (frosted like the nav islands, `aria-current` in the accent, centred at the top on a laptop, floating at the foot of a phone with 48 px items and the safe area) and `.oq-account` (the avatar, 44 / 48 px, top right; the Beacon steps left of it). The account menu stays under the avatar on a phone instead of becoming the bottom action sheet.

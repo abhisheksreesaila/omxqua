@@ -88,10 +88,10 @@
    PAGE AROUND THE STAGE
    ===================================================================== */
 html, body { margin: 0; background: #08080a; }
-.bar { position: sticky; top: 0; z-index: 100; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding: 10px 14px; background: #08080a; border-bottom: 1px solid #1d1d22; font: 13px "Geist", system-ui; color: #a9a9b1; }
+.bar { position: sticky; top: 0; z-index: 100; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding: 10px 14px; background: #08080a; border-bottom: 1px solid #1d1d22; font: 13px "Figtree", system-ui; color: #a9a9b1; }
 .bar b { color: #ededef; font-weight: 600; margin-right: 6px; }
 .pseg { display: inline-flex; padding: 3px; border-radius: 999px; background: #18181c; }
-.pseg button { border: 0; background: none; color: #a9a9b1; font: 500 12.5px "Geist"; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+.pseg button { border: 0; background: none; color: #a9a9b1; font: 500 12.5px "Figtree"; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
 .pseg button.on { background: #ededef; color: #0b0b0d; }
 .stagewrap { padding: 18px; display: flex; justify-content: center; }
 .stage { width: 100%; max-width: 1240px; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px #1d1d22; transition: max-width .4s var(--oq-ease-in, ease); }
@@ -257,7 +257,7 @@ function devApp() {
     <div class="grp">Package</div>
     <button class="nav">${ic("shield")}Security</button>
     <button class="nav">${ic("gear")}Settings</button>
-    <div class="foot"><span class="avatar" style="background:var(--oq-data-1)">AS</span><span>abhishek<br><span class="ink2 mono" style="font-size:11px">maintainer</span></span></div>
+    <div class="foot"><span class="avatar" style="--c:var(--oq-data-1)">AS</span><span>abhishek<br><span class="ink2 mono" style="font-size:11px">maintainer</span></span></div>
   </aside>
   <main class="main">
     <div class="ph">
@@ -325,7 +325,7 @@ function travelApp() {
     <div class="grp">Upcoming</div>
     <button class="nav">${ic("pin")}Kyoto · Mar</button>
     <button class="nav">${ic("pin")}Banff · Jul</button>
-    <div class="foot"><span class="avatar" style="background:var(--oq-data-2)">AS</span><span class="avatar" style="background:var(--oq-data-3);margin-left:-14px">PR</span><span>2 travellers</span></div>
+    <div class="foot"><span class="avatar" style="--c:var(--oq-data-2)">AS</span><span class="avatar" style="--c:var(--oq-data-3);margin-left:-14px">PR</span><span>2 travellers</span></div>
   </aside>
   <main class="main">
     <div class="ph">
@@ -373,7 +373,7 @@ function kidsApp() {
     <button class="nav">${ic("cal")}My week</button>
     <button class="nav">${ic("trophy")}Rewards<span class="n">3</span></button>
     <button class="nav">${ic("smile")}Me</button>
-    <div class="foot"><span class="avatar" style="background:var(--oq-data-4);width:34px;height:34px">M</span><span>Maya, 8</span></div>
+    <div class="foot"><span class="avatar" style="--c:var(--oq-data-4);width:34px;height:34px">M</span><span>Maya, 8</span></div>
   </aside>
   <main class="main">
     <div class="hero"><div><h2>Hi Maya!</h2><p>2 quests done. 4 to go before the park.</p></div><div class="stars">12<small>stars</small></div></div>

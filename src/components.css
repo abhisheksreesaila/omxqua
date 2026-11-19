@@ -357,7 +357,7 @@
 :where(.oq-root) .empty { text-align: center; padding: 26px 16px; color: var(--oq-ink-2); }
 :where(.oq-root) .empty b { display: block; color: var(--oq-ink); margin: 10px 0 4px; font-size: 1.02em; }
 :where(.oq-root) .empty .ring { width: 44px; height: 44px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; background: rgb(var(--oq-state) / .07); }
-:where(.oq-root) .avatar { width: 28px; height: 28px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 11.5px; font-weight: 600; color: #fff; flex: none; }
+:where(.oq-root) .avatar { width: 28px; height: 28px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 11.5px; font-weight: 650; background: color-mix(in srgb, var(--c, var(--oq-data-1)) 18%, var(--oq-surface-1)); color: color-mix(in srgb, var(--c, var(--oq-data-1)) var(--oq-avatar-mix), var(--oq-ink)); flex: none; } /* set the person's colour with --c */
 /* =====================================================================
    SHELL: sidebar desktop; tab bar on narrow
    ===================================================================== */

@@ -76,3 +76,15 @@ for (const [fam, skin] of [["dev"], ["travel"], ["travel", "azulejo"], ["travel"
     }
   });
 }
+// Avatars (2026-11-18): an 18% tint of the person's colour (--c) on a card, initials in that colour pulled toward ink by
+// --oq-avatar-mix. Initials are text, so 4.5:1 on the tint, in every family, skin and theme.
+const amix = (sel, fallback) => { const m = css.match(new RegExp(sel.replace(/\./g, "\\.") + "\\s*\\{([^}]*)\\}")); const v = m && m[1].match(/--oq-avatar-mix:\s*([\d.]+)%/); return v ? +v[1] / 100 : fallback; };
+for (const [fam, skin] of [["dev"], ["travel"], ["travel", "azulejo"], ["travel", "golden"], ["kids"], ["kids", "sticker"], ["kids", "crayon"], ["money"]]) for (const theme of ["night", "light"]) {
+  test(`${fam}${skin ? " · " + skin : ""} · ${theme}: avatar initials 4.5:1 on their tint`, () => {
+    const t = { ...block(`.oq-root.oq-${theme}`), ...block(`.oq-family-${fam}.oq-${theme}`), ...(skin ? block(`.oq-family-${fam}.oq-skin-${skin}.oq-${theme}`) : {}) };
+    let p = amix(".oq-root", null); p = amix(`.oq-root.oq-${theme}`, p); p = amix(`.oq-family-${fam}.oq-${theme}`, p); if (skin) p = amix(`.oq-family-${fam}.oq-skin-${skin}.oq-${theme}`, p);
+    assert.ok(p !== null, "--oq-avatar-mix missing");
+    for (let i = 1; i <= 6; i++) { const c = t["data-" + i], bg = mix(c, t["surface-1"], .18), fg = mix(c, t.ink, p);
+      assert.ok(ratio(fg, bg) >= 4.5, `data-${i} avatar: ${ratio(fg, bg).toFixed(2)}`); }
+  });
+}

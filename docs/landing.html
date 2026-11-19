@@ -12,7 +12,7 @@
    The app is quiet and dense; the landing page is loud, huge and moves with the scroll.
    ===================================================================== */
 :root { --ease: cubic-bezier(.2, 0, 0, 1); }
-.L { --display: "Geist", system-ui, sans-serif; --sans: "Geist", system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, monospace;
+.L { --display: "Figtree", system-ui, sans-serif; --sans: "Figtree", system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, monospace;
   --hero: clamp(64px, 12vw, 168px); --h2: clamp(40px, 6.4vw, 88px); --lede: clamp(22px, 2.4vw, 30px); --read: clamp(28px, 3.6vw, 48px); --body: 19px;
   font-family: var(--sans); background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
 /* concept A · Statement (Developer · Graphite, night) */
@@ -24,7 +24,7 @@
 
 html, body { margin: 0; }
 body { background: #000; }
-.switch-bar { position: fixed; z-index: 200; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 3px; padding: 4px; border-radius: 999px; background: rgba(20,20,22,.92); box-shadow: 0 8px 30px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.08); font: 500 12.5px "Geist", system-ui; }
+.switch-bar { position: fixed; z-index: 200; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 3px; padding: 4px; border-radius: 999px; background: rgba(20,20,22,.92); box-shadow: 0 8px 30px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.08); font: 500 12.5px "Figtree", system-ui; }
 .switch-bar button { border: 0; background: none; color: #a1a1aa; padding: 8px 14px; border-radius: 999px; cursor: pointer; font: inherit; }
 .switch-bar button.on { background: #f5f5f7; color: #000; }
 .switch-bar span { color: #6b6b70; padding: 8px 10px 8px 12px; }
@@ -153,7 +153,7 @@ const A = () => `<div class="L a">
   <section class="stack"><div class="wrap"><div class="line rv">A native app.</div><div class="line rv">A GPU engine.</div><div class="line rv">An agent's toolbox.</div>
     <p class="lede rv" style="margin-left:0">These aren't three things. <b>It's one program.</b></p></div></section>
   <section class="center"><div class="wrap"><h2 class="rv">Try it today.</h2><div class="ctas rv"><button class="cta">Get the alpha</button><a class="more" href="#">Read the docs</a></div></div></section>
-  <footer class="f">Geist display 800 · tracking −5.5% · two-tone headings · motion on scroll, nothing on idle</footer></div>`;
+  <footer class="f">Figtree display 800 · tracking −5.5% · two-tone headings · motion on scroll, nothing on idle</footer></div>`;
 
 const B = () => `<div class="L b">
   <nav class="lnav"><div class="brand"><span class="mark" style="font-family:var(--display);font-style:italic">c</span>Contoso</div><div class="pill"><a href="#">Plan</a><a href="#">Go</a><a href="#">Remember</a></div><div class="right"><button class="cta">Start a trip</button></div></nav>
@@ -166,13 +166,13 @@ const B = () => `<div class="L b">
   <div class="rule"></div>
   <section><div class="wrap"><div class="chapters">
     <div class="chap rv"><div class="n">01</div><h3>Plan</h3><p>Drop in bookings; they land on the right day, in local time.</p><div class="plate"><iframe src="kit-v1.html?fam=travel&skin=azulejo&theme=light&shell=top&bare=1" loading="lazy" title=""></iframe></div></div>
-    <div class="chap rv"><div class="n">02</div><h3>Go</h3><p>The Beacon counts down to boarding and knows your gate.</p><div class="plate" style="display:grid;place-items:center;background:var(--bg2)"><div class="beacon-demo" style="font-family:Geist"><i style="background:#8fb4ea;box-shadow:0 0 0 5px rgba(143,180,234,.25)"></i>TAP 1352<span>boards 42 min</span></div></div></div>
+    <div class="chap rv"><div class="n">02</div><h3>Go</h3><p>The Beacon counts down to boarding and knows your gate.</p><div class="plate" style="display:grid;place-items:center;background:var(--bg2)"><div class="beacon-demo" style="font-family:Figtree"><i style="background:#8fb4ea;box-shadow:0 0 0 5px rgba(143,180,234,.25)"></i>TAP 1352<span>boards 42 min</span></div></div></div>
     <div class="chap rv"><div class="n">03</div><h3>Remember</h3><p>Every day keeps its places, photos and what it cost.</p><div class="plate" style="background:var(--bg2);display:flex;align-items:flex-end;gap:8px;padding:20px">${[60, 85, 40, 70, 95].map((h, i) => `<i style="flex:1;height:${h}%;border-radius:4px;background:${["#56662a", "#a9471f", "#21606a", "#6d3f6b", "#1f4f8f"][i]}"></i>`).join("")}</div></div>
   </div></div></section>
   <section class="read" data-read style="background:var(--bg2)"><div class="wrap center"><p style="font-family:var(--display);font-weight:500;letter-spacing:-.02em">${read("Days are never colour-coded. The things you do are: a flight, a stay, a meal, a view. So a glance at a day tells you what it holds.")}</p></div></section>
   <section class="center"><div class="wrap"><blockquote class="quote rv">“We stopped sending each other screenshots of bookings.”<cite>Two travellers · Lisbon, October</cite></blockquote></div></section>
   <section class="center"><div class="wrap"><h2 class="rv">Where to next?</h2><div class="ctas rv"><button class="cta">Start a trip</button><a class="more" href="#">See a sample trip</a></div></div></section>
-  <footer class="f">Fraunces display (italic hero, 300 numerals) · Geist body · paper and tile blue · chapters, plates, a pull quote</footer></div>`;
+  <footer class="f">Fraunces display (italic hero, 300 numerals) · Figtree body · paper and tile blue · chapters, plates, a pull quote</footer></div>`;
 
 const C = () => `<div class="L c">
   <nav class="lnav"><div class="brand"><span class="mark" style="border-radius:50%">★</span>questly</div><div class="pill"><a href="#">How it works</a><a href="#">Parents</a><a href="#">Rewards</a></div><div class="right"><button class="cta" style="box-shadow:0 4px 0 #12569a">Try it free</button></div></nav>

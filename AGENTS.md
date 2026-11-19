@@ -9,7 +9,7 @@ Don't invent values. Every colour, radius, size and curve is a `--oq-*` token in
 Copy the package into your project with `bin/omxqua-sync <dest-dir>` (see README), then link the four files in this order:
 
 ```html
-<link rel="stylesheet" href="omxqua/src/fonts.css">       <!-- Geist, Geist Mono, Fraunces, Nunito, Newsreader, Inter (self-hosted) -->
+<link rel="stylesheet" href="omxqua/src/fonts.css">       <!-- Figtree, Geist Mono, Fraunces, Nunito, Newsreader, Inter (self-hosted) -->
 <link rel="stylesheet" href="omxqua/src/tokens.css">      <!-- every --oq-* value: themes, families, skins, accents -->
 <link rel="stylesheet" href="omxqua/src/components.css">  <!-- every reusable part, scoped under .oq-root -->
 <script src="omxqua/src/omxqua.js" defer></script>        <!-- press, logo, motion helpers on window.Omxqua (the logo's look is in components.css) -->
@@ -45,7 +45,7 @@ A family sets surfaces, accent, data palette and character for Night and Light. 
 | `sticker` | kids | Nunito, chunky ledge shadows, buttons and tiles press down 4 px (`--oq-press: ledge`) | #4fb3ff / #1971c2 |
 | `crayon` | kids | Nunito, pastel tiles tinted with their own colour, berry accent, cards 28 | #ff8fb8 / #c2185b |
 
-**Reading mode:** add `oq-read` to the root of a page made for long reading (a story, report, grant write-up, landing copy) or to one reading section inside an app: Newsreader headings and big numbers, Inter body at 16 px, Geist Mono unchanged. It works with any family or skin. App UI stays on Geist.
+**Reading mode:** add `oq-read` to the root of a page made for long reading (a story, report, grant write-up, landing copy) or to one reading section inside an app: Newsreader headings and big numbers, Inter body at 16 px, Geist Mono unchanged. It works with any family or skin. App UI stays on Figtree.
 
 **Picked looks (owner, 2026-10-21): Travel apps use `oq-skin-azulejo`; Kids apps use the base Playground (no skin class).** Coast, Golden hour, Sticker and Crayon stay available as alternates. Without a skin class you get the family's base look.
 
@@ -168,7 +168,7 @@ Loading is skeleton rows, never zeros. Empty: `.empty` with `.ring` icon, `<b>` 
 Set `--c` to a data colour. `.ic-tile` is a 28 px rounded square in a 15% tint of that colour with the icon in the colour; `.ico-c` is a bare coloured icon; a nav item with `--c` shows its icon in colour until it's picked. The glyph is mixed toward ink by `--oq-icon-mix` (Night 100%, Light 88%, Kids Light 60%) so it clears 3:1 on its tile, the card and the nav in every theme (`tests/contrast.test.cjs`). Colour here marks what a thing is, never its state, and never doubles as the accent.
 
 ### Avatar `.avatar` · Icon `.ico` · helpers
-`<span class="avatar" style="background:var(--oq-data-1)">AS</span>`. Layout helpers: `.grid` with `.g-2` (1.6fr 1fr), `.g-3`, `.g-2e`; `.wrap-row`; `.mono`; `.ink2` (secondary ink); `.hide-n` (hidden on phone).
+`<span class="avatar" style="--c:var(--oq-data-1)">AS</span>`: an 18% tint of the person's colour with initials in that colour pulled toward ink, 4.5:1 in every theme (2026-11-18; a solid `background:` with white initials failed on light data colours). Layout helpers: `.grid` with `.g-2` (1.6fr 1fr), `.g-3`, `.g-2e`; `.wrap-row`; `.mono`; `.ink2` (secondary ink); `.hide-n` (hidden on phone).
 
 ## 4. Shells
 
@@ -201,7 +201,7 @@ All shells share one markup; root classes pick the layout.
   ```html
   <nav class="oq-sections" aria-label="Sections"><a href="/plan" aria-current="page">Plan</a><a href="/book">Book</a><a href="/family">Family</a></nav>
   <div class="oq-account">
-    <button data-oq-menu aria-haspopup="menu" aria-expanded="false" aria-controls="acct" aria-label="Maya Silva: account menu"><span class="avatar" style="background:var(--oq-data-1)">MS</span></button>
+    <button data-oq-menu aria-haspopup="menu" aria-expanded="false" aria-controls="acct" aria-label="Maya Silva: account menu"><span class="avatar" style="--c:var(--oq-data-1)">MS</span></button>
     <div class="menu" role="menu" id="acct" aria-label="Account" hidden><div class="lab">Maya Silva</div><a class="mi" role="menuitem" tabindex="-1" href="/settings">Settings</a><hr><button class="mi" role="menuitem" tabindex="-1">Sign out</button></div>
   </div>
   ```
@@ -239,7 +239,7 @@ A near-black pill in both themes showing one live activity (icon or progress `.r
 
 Same family, fonts and colours as the app, turned up: huge display type (hero `clamp(64px, 12vw, 168px)`), two-tone headings (claim in ink, continuation in `ink-2`), one idea per screen, 140 px between sections, motion only on scroll (words rise once, sections rise 28 px, the product frame unfolds, a read-along paragraph, numbers count up once), the real app live in an iframe (`showcase.html?bare=1&size=phone&screen=home&theme=…`; `landing.html` still frames the earlier three-app kit, `kit-v1.html`). `docs/landing.html` loads only `fonts.css` and `omxqua.js`; its CSS is its own (`.L` root). Three concepts, `?c=a|b|c`:
 
-- **A · Statement:** Developer · Graphite, night, Geist 800.
+- **A · Statement:** Developer · Graphite, night, Figtree 800.
 - **B · Editorial:** Travel · Azulejo, paper, Fraunces 500 italic hero + 300 numerals.
 - **C · Bento:** Kids · Sticker, light, Nunito 900, tiles holding live parts (Beacon, quest tiles, bars).
 
