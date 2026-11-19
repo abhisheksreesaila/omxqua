@@ -1,22 +1,24 @@
-// The Impeccable trial (2026-11-18, docs/design/impeccable-trial.md): Figtree replaces Geist as the sans, the layer list
+// The Impeccable trial (2026-11-18, docs/design/impeccable-trial.md): Geist stays the sans (the owner's pick after seeing
+// Figtree and Instrument Sans on the real page), the layer list
 // tints instead of carrying a coloured stripe, no spring overshoots except the fast tap spring, and the showcase's own
 // page styles stay out of the mock apps. Run: node --test tests/
 const test = require("node:test"), assert = require("node:assert"), fs = require("fs"), path = require("path");
 const read = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 const tokens = read("src/tokens.css"), fonts = read("src/fonts.css"), landing = read("src/landing.css"), showcase = read("docs/showcase.html");
 
-test("the sans is Figtree, self-hosted, with its licence; mono stays Geist Mono", () => {
-  assert.match(tokens, /--oq-font: "Figtree", system-ui, sans-serif;/);
+test("the sans is Geist, self-hosted, with its licence; mono is Geist Mono; no trial fonts left behind", () => {
+  assert.match(tokens, /--oq-font: "Geist", system-ui, sans-serif;/);
   assert.match(tokens, /--oq-font-mono: "Geist Mono"/);
-  const face = fonts.match(/@font-face \{ font-family: "Figtree"; src: url\(\.\.\/fonts\/([a-z-]+\.woff2)\)/);
-  assert.ok(face, "Figtree @font-face missing");
-  assert.ok(fs.statSync(path.join(__dirname, "../fonts", face[1])).size > 10000, "Figtree font file missing or empty");
-  assert.match(read("fonts/LICENSE-figtree.txt"), /SIL OPEN FONT LICENSE/i);
+  const face = fonts.match(/@font-face \{ font-family: "Geist"; src: url\(\.\.\/fonts\/([a-z-]+\.woff2)\)/);
+  assert.ok(face, "Geist @font-face missing");
+  assert.ok(fs.statSync(path.join(__dirname, "../fonts", face[1])).size > 10000, "Geist font file missing or empty");
+  assert.match(read("fonts/LICENSE-geist.txt"), /SIL OPEN FONT LICENSE/i);
+  assert.doesNotMatch(fonts + tokens, /Figtree/);
 });
 
-test("the site chrome and the showcase use the shared sans, not Geist by name", () => {
-  assert.doesNotMatch(read("docs/site.css"), /--sans: "Geist"/);
-  assert.doesNotMatch(showcase, /"Geist", (system-ui, )?sans-serif/);
+test("the site chrome and the showcase use Geist, like the apps", () => {
+  assert.match(read("docs/site.css"), /--sans: "Geist"/);
+  assert.doesNotMatch(showcase, /Figtree/);
 });
 
 const curve = name => { const m = tokens.match(new RegExp(`--${name}: linear\\(([^)]*)\\)`)); assert.ok(m, name + " missing"); return m[1].split(",").map(Number); };

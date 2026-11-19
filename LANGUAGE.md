@@ -35,7 +35,7 @@ An app only adds to the layer above it, never overrides it.
 - Shape carries state: a pressed control squashes to 0.96 and springs back.
 
 ## Type
-One sans for words, one mono for numbers, ids, paths, commands and every source line; both ship with the app. Tabular, right-aligned numbers in tables. The default pair is **Figtree + Geist Mono** (owner, 2026-11-18: Geist had become the face of every AI-built UI; Figtree is rounder and friendlier and stays readable at small sizes). An app may pick another pair.
+One sans for words, one mono for numbers, ids, paths, commands and every source line; both ship with the app. Tabular, right-aligned numbers in tables. The default pair is **Geist + Geist Mono**. Owner, 2026-11-18: kept after seeing Figtree and Instrument Sans on the real product page, knowing Geist is common in AI-built UIs: it is the crispest and most geometric, and "it makes me feel something that others don't". Distinctiveness comes from the rest of the language, not from swapping the face. An app may pick another pair.
 
 **Reading mode** (`oq-read`, owner 2026-11-13): long reading (story pages, reports, grant write-ups, landing copy, an article inside an app) sets headings and big numbers in **Newsreader** (serif, optical sizes) and body in **Inter** at 16 px, line-height 1.6, about 68 characters a line. Mono stays Geist Mono. App UI (tables, toolbars, chips, settings) stays on Geist: dense screens read faster in it. One huge serif number may open a story page (`.oq-big`).
 
@@ -117,7 +117,7 @@ Patterns (sidebars, tab bars, segmented controls, sheets, a status pill) are con
 - Never use: SF Symbols, SF Pro or New York fonts (Apple licence limits them to Apple platforms), Segoe UI or Fluent icons, Apple or Microsoft screenshots, sounds or wallpapers.
 - Never name ours after theirs: no "Dynamic Island", "Liquid Glass", "Live Activities", "Mica", "Acrylic". Ours are **Beacon**, **Nav island**, **Settle**.
 - Don't copy a signature shape pixel for pixel (Apple's notch-hugging island geometry); the Beacon floats below the top edge with its own size, radius and content rules.
-- Everything we ship is open: Figtree, Geist and Geist Mono, Fraunces, Nunito, Newsreader, Inter (SIL OFL 1.1); icons drawn in Lucide's style (Lucide is ISC; vendor the real Lucide SVGs with its licence when building); Material's guidelines are free to use. Keep each licence file next to its font (`fonts/`).
+- Everything we ship is open: Geist and Geist Mono, Fraunces, Nunito, Newsreader, Inter (SIL OFL 1.1); icons drawn in Lucide's style (Lucide is ISC; vendor the real Lucide SVGs with its licence when building); Material's guidelines are free to use. Keep each licence file next to its font (`fonts/`).
 
 ## Micro-interactions (decided 2026-10-20)
 - **One press for everything (`src/omxqua.js`):** every tappable thing (buttons, chips, tabs, day chips, rows, tiles, nav items, the logo) squashes on pointer-down and springs back on release; the amount follows size (≤ 48 px 0.90 · ≤ 260 px 0.96 · larger 0.985). Never write per-component `:active` scale rules. A skin may set `--oq-press: ledge` to sink 4 px instead (Sticker). Opt out with `data-nopress`.
@@ -130,7 +130,7 @@ Patterns (sidebars, tab bars, segmented controls, sheets, a status pill) are con
 
 ## Landing layer (marketing pages)
 Same family, fonts and colours as the app, turned up: the app is quiet and dense, the landing page is loud, huge and moves with the scroll. Live: `docs/landing.html` (A Statement, B Editorial, C Bento).
-- **Type:** the family's display font at hero 64–168 px (`clamp(64px, 12vw, 168px)`), section titles 40–88 px, line-height ≤ 1, tracking −4.5 to −5.5 %. Body 19 px, ledes 22–30 px. Figtree 800 (Developer), Fraunces 500 italic hero + 300 numerals (Travel), Nunito 900 (Kids). Fonts self-hosted, never a font CDN.
+- **Type:** the family's display font at hero 64–168 px (`clamp(64px, 12vw, 168px)`), section titles 40–88 px, line-height ≤ 1, tracking −4.5 to −5.5 %. Body 19 px, ledes 22–30 px. Geist 800 (Developer), Fraunces 500 italic hero + 300 numerals (Travel), Nunito 900 (Kids). Fonts self-hosted, never a font CDN.
 - **Two-tone headings:** the claim in ink, its continuation in `ink-2` ("A million rows. *Under a millisecond.*").
 - **One idea per screen,** 140 px between sections, centred column ≤ 1120 px.
 - **Nav:** the app's Top islands, lighter: brand left, a pill of section links centre, one filled CTA right; solid background (no blur).

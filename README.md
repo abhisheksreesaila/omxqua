@@ -128,7 +128,7 @@ The root element also needs `container-type: inline-size; position: relative`. T
 src/tokens.css       every --oq-* value: core, themes, families, skins, accents
 src/components.css   every reusable part, scoped under .oq-root
 src/landing.css      opt-in product page parts (lp- classes): hero tint and wave, line drawings, bento, roadmap, under the hood, flip compare
-src/fonts.css        @font-face for Figtree, Geist Mono, Geist, Fraunces, Nunito, Newsreader, Inter
+src/fonts.css        @font-face for Geist, Geist Mono, Fraunces, Nunito, Newsreader, Inter
 src/omxqua.js        press, the self-writing logo, motion helpers (window.Omxqua)
 fonts/               the self-hosted woff2 files and their licences
 docs/index.html      the cover (the live site; shares docs/site.css with research.html)
@@ -155,7 +155,7 @@ To open the docs pages locally, serve the repo root (`python3 -m http.server`); 
 Semver tags, every change in [CHANGELOG.md](CHANGELOG.md). Renaming or removing a token, class or helper is a breaking change, so pin a tag.
 
 - Code (CSS, JS, docs, scripts): MIT, see [LICENSE](LICENSE).
-- Fonts: Figtree (Erik Kennedy), Geist and Geist Mono (Vercel), Fraunces and Nunito (their authors), each under the SIL Open Font License 1.1. Their licence files sit next to them in `fonts/`; MIT doesn't cover them.
+- Fonts: Geist and Geist Mono (Vercel), Fraunces and Nunito (their authors), each under the SIL Open Font License 1.1. Their licence files sit next to them in `fonts/`; MIT doesn't cover them.
 - No Apple or Microsoft fonts, icons or names. Ours are the Beacon, the nav island and Settle.
 
 </details>

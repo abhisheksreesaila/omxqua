@@ -7,7 +7,7 @@ We ran impeccable.style's checker (`npx impeccable detect`) on GitAway and on th
 | Coloured stripe on list items (`.lp-layer::before`) | Makes an ordinary item look like an alert | **Drop.** Tint the current item instead. |
 | Bounce / overshoot easing | Makes routine actions feel fussy | **Standard spring** (no overshoot) is the default. `--oq-spring-slow` (16% overshoot) is used by no component today; retire it or make it settle without overshooting. |
 | Small label above every heading | The heading carries its own weight | **Keep for now.** |
-| Geist as the main font | Too many AI-built UIs use it, so products look alike | **Move off Geist.** Figtree or Instrument Sans: pending your pick. |
+| Geist as the main font | Too many AI-built UIs use it, so products look alike | **Keep Geist.** Figtree was committed, then compared with Geist and Instrument Sans on the real product page; Geist won: crispest, most geometric, and it carries feeling. Allow it in the checker (`ignores add-value overused-font Geist`). |
 | Glassmorphism | Blur as decoration | Already agreed: glass only where it solves layering (v0.1.8). |
 
 **Real bugs the checker found** (fix whatever we decide on taste):
@@ -17,4 +17,4 @@ We ran impeccable.style's checker (`npx impeccable detect`) on GitAway and on th
 
 **Filtered as noise:** 10.5px tab bar labels (the iOS standard), "nested cards" on showcase phone frames, and the GitAway "SAMPLE" stamp's contrast.
 
-**The tool itself:** adopt only the checker, as a lint, with Geist allowed during the switch and the size floor tuned for tab labels. Skip its taste commands; the `designer` skill and the taste file cover those.
+**The tool itself:** adopt only the checker, as a lint, with Geist allowed and the size floor tuned for tab labels. Skip its taste commands; the `designer` skill and the taste file cover those.

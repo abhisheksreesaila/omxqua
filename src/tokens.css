@@ -6,7 +6,7 @@
 
 .oq-root {
   /* ---- type: one sans + one mono, shipped with the app ---- */
-  --oq-font: "Figtree", system-ui, sans-serif; /* owner, 2026-11-18: Geist read as every other AI-built UI */
+  --oq-font: "Geist", system-ui, sans-serif; /* owner, 2026-11-18: kept after the font trial, knowing it is common (LANGUAGE.md, Type) */
   --oq-font-mono: "Geist Mono", ui-monospace, monospace;
   --oq-avatar-mix: 55%;    /* avatar initials: this much of the person's colour, the rest ink (tests/contrast.test.cjs) */
   --oq-font-display: var(--oq-font); /* a skin may swap in a display face (Azulejo: Fraunces) */
@@ -190,6 +190,6 @@
 /* =====================================================================
    READING MODE (owner, 2026-11-13): long reading gets a serif display and a reading sans.
    Add oq-read to the root of a story page, report, grant write-up or landing copy, or to one long-reading section
-   inside an app. Apps stay on Figtree. Mono stays Geist Mono everywhere.
+   inside an app. Apps stay on Geist. Mono stays Geist Mono everywhere.
    ===================================================================== */
 .oq-read { --oq-font-display: "Newsreader", Georgia, "Times New Roman", serif; --oq-font: "Inter", system-ui, sans-serif; --oq-text: 16px; }
