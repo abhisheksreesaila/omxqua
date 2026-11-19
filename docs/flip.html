@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" class="oq-root oq-night oq-family-dev">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flip compare · omxqua</title>
+<meta name="description" content="The flip compare pattern, live: a landing page's before and after, as a staggered spring hinge.">
+<link rel="icon" href="favicon-qua.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../src/fonts.css">
+<link rel="stylesheet" href="../src/tokens.css">
+<link rel="stylesheet" href="../src/components.css">
+<link rel="stylesheet" href="../src/landing.css">
+<script src="../src/omxqua.js" defer></script>
+<style>
+/* page frame and the faces' little drawings only; the pattern itself comes from src/landing.css. Contoso Data is made up. */
+html { container-type: inline-size; background: var(--oq-surface-0); color: var(--oq-ink); }
+body { margin: 0; font: 16px/1.5 var(--oq-font); }
+section { padding: 96px 16px; overflow-x: clip; } .in { max-width: 1120px; margin: 0 auto; }
+.bar { max-width: 1120px; margin: 0 auto; padding: 16px 16px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 12px var(--oq-font-mono); color: var(--oq-ink-2); }
+h2 { margin: 14px 0 0; font: 800 clamp(40px, 7vw, 88px)/.95 var(--oq-font-display); letter-spacing: -.05em; text-wrap: balance; }
+.two { color: var(--oq-ink-2); } .lede { max-width: 34em; margin: 18px 0 0; font-size: 20px; color: var(--oq-ink-2); }
+.made { margin: 28px 0 0; font: 12px var(--oq-font-mono); color: var(--oq-ink-2); text-align: center; }
+
+/* the familiar way: grey, noisy, a little crooked */
+.fine { margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--oq-ink-2); }
+.lines i { display: block; height: 7px; margin: 6px 0; border-radius: 4px; background: var(--oq-line); }
+.cellsheet { padding: 10px 12px; border-radius: 10px; background: var(--oq-surface-0); font: 500 12px/1.7 var(--oq-font-mono); color: var(--oq-ink-2); }
+.wait { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.bub { display: inline-block; margin: 3px 0; padding: 7px 11px; border-radius: 16px; background: var(--oq-line); font-size: 13px; color: var(--oq-ink-2); } .bub.r { margin-left: 28px; }
+
+/* ours: one colour per face (--lp-c) */
+.fc-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.fc-chip { display: inline-flex; align-items: center; padding: 7px 11px; border-radius: var(--oq-radius-full); background: color-mix(in srgb, var(--lp-c) 14%, var(--oq-surface-1)); color: color-mix(in srgb, var(--lp-c) 70%, var(--oq-ink)); font: 600 13px/1 var(--oq-font); }
+.fc-chip.ok { --lp-c: var(--oq-ok); } .fc-chip.warn { --lp-c: var(--oq-warn); }
+.ask { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: var(--oq-radius-full); background: var(--oq-surface-0); font-size: 14px; color: var(--oq-ink); }
+.ask em { margin-left: auto; font: normal 12px var(--oq-font-mono); color: var(--oq-ink-2); }
+.cols { display: flex; align-items: flex-end; gap: 8px; height: 64px; margin-top: 12px; }
+.cols i { flex: 1; height: var(--h); border-radius: 6px 6px 2px 2px; background: var(--lp-c); }
+.num { font: 800 52px/1 var(--oq-font-display); letter-spacing: -.05em; color: var(--oq-ink); } .num small { font-size: .4em; color: var(--oq-ink-2); margin-left: 4px; letter-spacing: 0; }
+.link { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; border-radius: var(--oq-radius-full); background: var(--oq-accent); color: var(--oq-on-accent); font: 600 15px var(--oq-font); }
+</style>
+</head>
+<body>
+
+<div class="bar"><span>omxqua · Flip compare (opt in)</span><button class="btn tonal" type="button" id="mode">Light</button></div>
+
+<section class="lp-flip" data-side="before" aria-labelledby="why-h"><div class="in">
+  <div class="lp-flip-head">
+    <div>
+      <div class="lp-kick">Fair question</div>
+      <h2 id="why-h">Why another <span class="two">data tool?</span></h2>
+      <p class="lede">Because you know what the usual way feels like. Flip it.</p>
+    </div>
+    <div>
+      <div class="lp-flip-switch" role="group" aria-label="Compare">
+        <span class="lp-flip-thumb" aria-hidden="true"></span>
+        <button type="button" data-to="before" aria-pressed="true">The usual way</button>
+        <button type="button" data-to="after" aria-pressed="false">Contoso Data</button>
+      </div>
+      <span class="lp-flip-hint">Tap to compare</span>
+    </div>
+  </div>
+
+  <div class="lp-flip-grid">
+    <!-- the two that matter most: wide, first -->
+    <div class="lp-flip-cell wide">
+      <div class="lp-face before">
+        <span class="lab">The price</span>
+        <h3>$12 a seat*</h3>
+        <p>Looks fair. Then the plan page.</p>
+        <div class="vis"><p class="fine">*Billed yearly. Exports, the API and single sign-on are on the Enterprise plan. Contact sales for a quote. Usage limits apply.</p></div>
+      </div>
+      <div class="lp-face after" style="--lp-c: var(--oq-data-4)">
+        <span class="lab"><b class="lp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.01"/></svg></b>The whole price</span>
+        <h3>Everything it costs, up front.</h3>
+        <p>One price a seat, and what it covers written out before you sign up.</p>
+        <div class="vis fc-chips"><span class="fc-chip">$12 a seat</span><span class="fc-chip">Exports included</span><span class="fc-chip">API included</span><span class="fc-chip ok">Cancel any month</span></div>
+      </div>
+    </div>
+
+    <div class="lp-flip-cell wide">
+      <div class="lp-face before">
+        <span class="lab">Answers</span>
+        <h3>A dashboard nobody opens</h3>
+        <p>Forty charts, built last spring. Which one answers today's question?</p>
+        <div class="vis lines"><i style="width:92%"></i><i style="width:74%"></i><i style="width:86%"></i><i style="width:61%"></i><i style="width:80%"></i></div>
+      </div>
+      <div class="lp-face after" style="--lp-c: var(--oq-data-1)">
+        <span class="lab"><b class="lp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></b>Ask it</span>
+        <h3>Ask in a sentence, get a chart.</h3>
+        <p>Type the question you have now; the chart is drawn from the rows you already have.</p>
+        <div class="vis">
+          <div class="ask"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>signups by week<em>12 weeks</em></div>
+          <div class="cols" aria-hidden="true"><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:47%"></i><i style="--h:63%"></i><i style="--h:58%"></i><i style="--h:76%"></i><i style="--h:71%"></i><i style="--h:90%"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lp-flip-cell">
+      <div class="lp-face before">
+        <span class="lab">Getting data in</span>
+        <h3>Export, clean, import</h3>
+        <div class="vis"><div class="cellsheet">A1 export_0412.csv<br>B2 =VLOOKUP(…)<br>C2 #REF!</div></div>
+      </div>
+      <div class="lp-face after" style="--lp-c: var(--oq-data-2)">
+        <span class="lab"><b class="lp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></b>Your files</span>
+        <h3>Reads the files you have.</h3>
+        <div class="vis fc-chips"><span class="fc-chip">CSV</span><span class="fc-chip">Parquet</span><span class="fc-chip">JSON</span><span class="fc-chip">Excel</span></div>
+      </div>
+    </div>
+
+    <div class="lp-flip-cell">
+      <div class="lp-face before">
+        <span class="lab">Waiting</span>
+        <h3>Query running…</h3>
+        <div class="vis"><div class="wait"><i class="lp-spin" aria-hidden="true"></i>About 4 minutes left</div><p class="fine" style="margin-top:10px">Don't close this tab.</p></div>
+      </div>
+      <div class="lp-face after" style="--lp-c: var(--oq-data-3)">
+        <span class="lab"><b class="lp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></b>Fast</span>
+        <h3>Answers while you type.</h3>
+        <div class="vis"><span class="num">2<small>ms</small></span><p class="fine">A made-up number for a made-up app.</p></div>
+      </div>
+    </div>
+
+    <div class="lp-flip-cell">
+      <div class="lp-face before">
+        <span class="lab">Sharing</span>
+        <h3>A screenshot in the chat</h3>
+        <div class="vis"><span class="bub">is this the latest?</span><br><span class="bub r">no, use the one from Friday</span></div>
+      </div>
+      <div class="lp-face after" style="--lp-c: var(--oq-data-5)">
+        <span class="lab"><b class="lp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></b>Share</span>
+        <h3>A live link, always current.</h3>
+        <div class="vis"><div class="link"><span>Copy link</span><span aria-hidden="true">↗</span></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="made">Contoso Data is made up; it stands in for a real product. On a real page, every claim on the after side is live today.</p>
+</div></section>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  /* Night and Light: ?light or ?night, else the system's setting; the button swaps them */
+  const root = document.documentElement, mode = document.getElementById("mode"), q = location.search;
+  const set = night => { root.classList.toggle("oq-night", night); root.classList.toggle("oq-light", !night); mode.textContent = night ? "Light" : "Night"; };
+  set(q.includes("night") || (!q.includes("light") && !matchMedia("(prefers-color-scheme: light)").matches));
+  mode.addEventListener("click", () => set(!root.classList.contains("oq-night")));
+  Omxqua.flip(document.querySelector(".lp-flip"));
+});
+</script>
+</body>
+</html>

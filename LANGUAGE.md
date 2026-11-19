@@ -64,7 +64,7 @@ Rules:
 - New families (notes, health) are added here with the same table row and a contrast check.
 
 ## Motion (Liquid)
-Springs (`--oq-spring-fast` mostly) are for small things under your finger: press squash, segmented thumbs, toggles, drag release. Panels and pop-ups never bounce (owner, 2026-10-20: the detail view must have "very little motion, subtle"). Only `--oq-spring-fast` overshoots, by 2%: you feel it more than see it. `--oq-spring` and `--oq-spring-slow` settle without overshooting (owner, 2026-11-18).
+Springs (`--oq-spring-fast` mostly) are for small things under your finger: press squash, segmented thumbs, toggles, drag release. Panels and pop-ups never bounce (owner, 2026-10-20: the detail view must have "very little motion, subtle"). Only `--oq-spring-fast` overshoots, by 2%: you feel it more than see it. `--oq-spring` and `--oq-spring-slow` settle without overshooting (owner, 2026-11-18). **One exception, landing pages only:** `--oq-spring-flip` overshoots about 10% in one visible swing, for Flip compare's hinge and its switch (owner, 2026-11-18: "they look so fluid … so smooth"). Never in app UI.
 
 **Motion budget: the more often something happens, the less it moves.** Most pop-ups get no liquid motion.
 
@@ -165,6 +165,22 @@ For a product's landing page (omxlabs.tech, 2026-11-11). Parts in `src/landing.c
 6. **One quote, as said** (`.lp-quote`, set in italics): verbatim, then the person, why they matter, and where they said it, linked. One testimonial on the page, quiet: it shows the work has been seen, it isn't the pitch. Don't repeat the name elsewhere on the page, and never stretch what it was about.
 7. **Roadmap in three columns** (`.lp-road`): Now (live), Next (building, in order), Beyond (tinted, labelled "not built").
 8. **Under the hood** (`.lp-stack`): the product on top, the parts it's made of below, each its own product in its own colour linking to its site; the platform dashed at the base; a sister product beside it (`.lp-also`). Cross-sells by showing what the product is made of.
+
+## Pattern: Flip compare (opt in)
+For a landing page's "why us" moment, before and after: the familiar way against ours (owner, 2026-11-18, from GitAway's "Why another travel site?": "they look so fluid … so smooth … I want this in my design language"). Parts in `src/landing.css` (`.lp-flip`, coloured by `--lp-c`), wiring in `Omxqua.flip(section)`. Live: `docs/flip.html`.
+1. **One per page,** and it is the page's showpiece: nothing else on the page uses the overshooting spring.
+2. **The before face is the problem people know:** honest, recognisable, a little dull (a tonal surface, `ink-2` words, the headline struck through in `warn`). Never name or picture a competitor; describe the experience, not the company.
+3. **The after face is the real thing:** a `surface-1` card with one shadow step and a coloured icon tile (`.lp-ic`, `--lp-c` per cell). Only what the product does today; mark anything coming as such.
+4. **At most about six cells.** The two that matter most are wide (`.lp-flip-cell.wide`, half the row) and go first; the rest are a third of the row, in threes so no row is left half empty (two wide + three is the usual). Phone: one column.
+5. **The switch always lets people flip back:** two buttons with `aria-pressed`, a thumb that slides on the same spring, 48 px targets on a phone. The faces turned away are hidden from screen readers.
+6. **It opens on before and flips to after once,** about 1.4 s after the grid is 35% in view, unless the person already touched the switch.
+7. **The motion recipe** (keep it exactly; it is why it feels fluid):
+   - Spring: `--oq-spring-flip` (`cubic-bezier(.34, 1.4, .64, 1)`), one visible overshoot; the hinge takes `--oq-flip-dur` (800 ms).
+   - A hinge, not a fade: each cell holds two stacked faces in `perspective: 1400px`, backfaces hidden. The outgoing face tips away on its bottom edge (`rotateX(90deg) translateY(-30px)`, origin `50% 100%`); the incoming swings down from its top edge (`rotateX(-90deg) translateY(30px)` → 0, origin `50% 0`).
+   - A wave: each cell waits `--i × --oq-flip-stagger` (90 ms).
+   - Two speeds: opacity over `--oq-flip-fade` (450 ms, ease), transform over 800 ms on the spring, so the old face is gone before the new one lands.
+   - Only transform and opacity animate (the compositor does it all).
+   - Reduced motion: the flip is instant (no hinge, fade or wave) and the familiar way's spinner (`.lp-spin`) holds still.
 
 ## Pattern: Sections (opt in)
 For an app with **2 to 4 main places** (GitAway: Plan, Book, Family), 2026-11-15. Five or more places, or places that change, use the Top nav pill or the tab bar instead.

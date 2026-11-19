@@ -260,6 +260,29 @@ Not on landing pages: gradients on text, glass, autoplay video with sound, carou
 
 Live: `docs/product-page.html`.
 
+**Flip compare (opt in, `src/landing.css` + `Omxqua.flip`):** a "why us" section, the familiar way against ours; one per page, at most ~6 cells, the two that matter most `wide` and first, the rest in threes (two wide + three is the usual). Rules and the motion recipe in LANGUAGE.md, Pattern: Flip compare. Live: `docs/flip.html`.
+
+```html
+<section class="lp-flip" data-side="before" style="--lp-c: var(--oq-accent)">
+  <div class="lp-flip-head"><h2>…</h2>
+    <div class="lp-flip-switch" role="group" aria-label="Compare">
+      <span class="lp-flip-thumb" aria-hidden="true"></span>
+      <button type="button" data-to="before" aria-pressed="true">The usual way</button>
+      <button type="button" data-to="after" aria-pressed="false">Contoso</button>
+    </div></div>
+  <div class="lp-flip-grid">
+    <div class="lp-flip-cell wide">
+      <div class="lp-face before"><span class="lab">The price</span><h3>$12 a seat*</h3><p>…</p><div class="vis">…</div></div>
+      <div class="lp-face after" style="--lp-c: var(--oq-data-2)"><span class="lab"><b class="lp-ic"><svg>…</svg></b>Up front</span><h3>…</h3><p>…</p><div class="vis">…</div></div>
+    </div>
+    <!-- more .lp-flip-cell (a third of the row) … -->
+  </div>
+</section>
+<script>addEventListener("DOMContentLoaded", () => Omxqua.flip(document.querySelector(".lp-flip")));</script>
+```
+
+`Omxqua.flip(section, { auto = true, delay = 1400 })` wires the switch (`data-side`, `aria-pressed`, hides the turned-away faces from screen readers), gives each cell its `--i` for the wave, and flips to after once, `delay` ms after the grid is 35% in view, unless the switch was touched. `.vis` sits at the foot of a face; `.lp-spin` is the familiar way's spinner. The hinge uses `--oq-spring-flip`, the only overshooting spring (landing pages only, never app UI).
+
 ## 7. Never
 
 - Glass, blur or translucency anywhere except the nav islands (nav pill, tab bar, sections pill) and `.oq-glass` cards over `.oq-sky`. Never glass on glass, never glass behind paragraphs (`.prose`).
@@ -289,6 +312,7 @@ Live: `docs/product-page.html`.
 - 2026-10-24: the showcase is one app, **Contoso** (a made-up trip planner), in every theme, with web and phone side by side per screen and a component | web | phone table. The earlier three-app kit is `docs/kit-v1.html`.
 - 2026-10-24: the cover is dark, in the style of a product launch, and leads with the belief; each micro-interaction is tagged research or taste. A theme is a personality for a kind of app (Tech, Kids, Travel, Money; later Vedic), never only a colour swap; the parts, motion and reading rules under it never change. The showcase opens on Playground · Night.
 - 2026-11-11: product pages (omxlabs.tech): borrowed nuitee.com's principles, kept our look. A tinge of gradient in the hero and a faint line wave; features as line drawings blended into the page that show only what each feature does, each in its own shape; numbers in a bento; Now / Next / Beyond; under the hood. Packaged as `src/landing.css` and `Omxqua.playOnView` / `Omxqua.lineWave`.
+- 2026-11-18: Flip compare, from GitAway's "Why another travel site?" (owner: "they look so fluid … so smooth … I want this in my design language"): a staggered spring hinge for a landing page's before and after. `--oq-spring-flip` is the one overshooting spring, landing pages only. Overrides "only the fast spring overshoots" for that pattern only.
 - 2026-11-15: restrained glass and the sections pill, from GitAway (owner: "I like the restrained glass effect on the cards, and the navigation pattern"; Apple "does it too much"). `.oq-sky` + `.oq-glass` (frosted only over a sky, `.prose` for reading, never glass on glass, solid under reduced transparency) and `.oq-sections` + `.oq-account` for apps with 2 to 4 places. Overrides "no glass on cards" for cards over a sky only.
 - 2026-10-24: kept the crisp look (outlined fields, hairline rows, square mono badges, shadows on tonal buttons) over a softer tinted one; borrowed two things from it: chips without outlines (tinted, accent tint when on) and coloured icons (`.ic-tile`, coloured nav icons), tested at 3:1.
 

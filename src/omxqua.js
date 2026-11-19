@@ -4,7 +4,7 @@
       An element (or its skin) can set --oq-press: ledge to sink 4 px instead (the Kids Sticker skin).
    2. Logo: .mark writes itself on press (its letters or icon are drawn as a stroke, then filled).
    3. Helpers on window.Omxqua for the moving parts: segmented thumbs, gentle menus, toasts,
-      the Beacon morph, the Top nav pill, and the landing drawings and line wave (see AGENTS.md).
+      the Beacon morph, the Top nav pill, and the landing drawings, line wave and flip compare (see AGENTS.md).
    4. Menus from a button (the avatar's, data-oq-menu): open, close, keys, focus; grow from the button on a phone.
    Opt out with data-nopress. Respects prefers-reduced-motion. */
 (() => {
@@ -269,5 +269,30 @@
     new IntersectionObserver(es => { on = es[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(loop); }).observe(cv);
   }
 
-  window.Omxqua = Object.assign(window.Omxqua || {}, { writeLogo, placeThumb, settle, gentleIn, gentleOut, toast, sizeBeacon, layoutTopnav, openTopnav, foldTopnavLater, holdTopnav, playOnView, lineWave, grow, openMenu, closeMenu });
+  /* Flip compare (src/landing.css, .lp-flip): the switch's two buttons (data-to="before|after") set the section's data-side
+     and aria-pressed, and hide the faces that are turned away from screen readers. Each cell gets its --i (unless it has one)
+     so the flip travels as a wave. With auto, the section flips to "after" once, delay ms after its grid is 35% in view (or,
+     for a grid taller than the screen, as on a phone, once it fills 35% of the screen), unless the person already touched
+     the switch; it always lets them flip back. The motion is CSS: under reduced motion the
+     flip is instant, so there's nothing here to skip. */
+  function flip(el, { auto = true, delay = 1400 } = {}) {
+    if (!el) return;
+    const btns = [...el.querySelectorAll(".lp-flip-switch button[data-to]")];
+    let touched = false;
+    const side = s => {
+      el.dataset.side = s;
+      btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.to === s)));
+      el.querySelectorAll(".lp-face").forEach(f => f.setAttribute("aria-hidden", String(!f.classList.contains(s))));
+    };
+    el.querySelectorAll(".lp-flip-cell").forEach((c, i) => { if (!c.style.getPropertyValue("--i")) c.style.setProperty("--i", String(i)); });
+    btns.forEach(b => b.addEventListener("click", () => { touched = true; side(b.dataset.to); }));
+    side(el.dataset.side === "after" ? "after" : "before");
+    if (!auto) return;
+    new IntersectionObserver((es, io) => es.forEach(e => {
+      if (!e.isIntersecting || (e.intersectionRatio < .35 && e.intersectionRect.height < innerHeight * .35)) return;
+      io.disconnect(); setTimeout(() => touched || side("after"), delay);
+    }), { threshold: [0, .1, .2, .35] }).observe(el.querySelector(".lp-flip-grid") || el);
+  }
+
+  window.Omxqua = Object.assign(window.Omxqua || {}, { writeLogo, placeThumb, settle, gentleIn, gentleOut, toast, sizeBeacon, layoutTopnav, openTopnav, foldTopnavLater, holdTopnav, playOnView, lineWave, flip, grow, openMenu, closeMenu });
 })();
