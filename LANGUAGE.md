@@ -46,7 +46,7 @@ One sans for words, one mono for numbers, ids, paths, commands and every source 
 - **Contrast**: text 4.5:1 on its surface in Light and Night; `ink-faint` is never text.
 
 ## Families (an app class picks one)
-Each family sets surfaces, accent, data palette and character for Night and Light. Root: `oq-root oq-night|oq-light oq-family-<dev|travel|kids|money>`. All pairs below pass 4.5:1. Live: `docs/showcase.html` (Contoso, one app in every theme, web and phone side by side).
+Each family sets surfaces, accent, data palette and character for Night and Light. Root: `oq-root oq-night|oq-light oq-family-<dev|travel|kids|money|counter>`. All pairs below pass 4.5:1. Live: `docs/showcase.html` (Contoso, one app in every theme, web and phone side by side).
 
 | Family | For | Night | Light | Accent | Character |
 |---|---|---|---|---|---|
@@ -55,6 +55,7 @@ Each family sets surfaces, accent, data palette and character for Night and Ligh
 | **Kids · Playground** (`kids`) | children's apps (questly) | plum #171221 | cream #fff6ea | tangerine #ffad66 / #c2410c | roomy (48 px), cards 22, type 15.5 px, big icon tiles, one hero card, a big "I did it!" button |
 | **Notes · Paper** (`notes`) | notebooks, canvases, writing (Personal Note) | ink-blue night #0d1015, panels #171c24 | warm paper desk #ece7dd, panels #fffdf8 | ink (Paper #1f1b16) · mint #7ee7c8 (Night) · blue #2f6fe0 (Crayon) | the work is the hero: Canvas shell, islands over a dotted desk; display font per skin (Bricolage Grotesque; Night: Instrument Serif italic); content may carry colour (emoji note icons in tinted tiles), chrome stays monochrome |
 | **Money · Ledger** (`money`) | accounts, spending, budgets (finxplorer) | near-black #0d0c12 | cool paper #f1f0f5 | violet #b8aaff / #5b4bd6 | 40 px targets, cards 16, every amount mono and tabular, categories carry the data colours, in / out are ok / bad with the word |
+| **Counter · Stage** (`counter`) | a kitchen counter or a tablet read from across the room (omxcode's Stage, omx) | room #121316, stage black #000, cards #1c1c1e | room #e3e5ea, stage Apple grey #f5f5f7, cards white | ink (#1d1d1f / #f5f5f7) | roomy (48 px), cards 22, type 15 px, a 54–88 px clock; three columns: passive, the stage, live |
 
 Rules:
 - The accent never doubles as a data colour (Travel's "see" is sage, not the teal accent).
@@ -62,6 +63,18 @@ Rules:
 - **Skins (picked 2026-10-21: Travel uses Azulejo, Kids uses the base Playground; the rest stay as alternates):** a family can offer alternative skins: same components, different surfaces, colour, type and texture. Root adds `oq-skin-<name>`. Travel: Coast (base), **Azulejo** (paper + tile blue, Fraunces serif display, crisper corners), **Golden hour** (peach / espresso, amber accent, rounder). Kids: Playground (base), **Sticker** (Nunito, chunky ledge shadows that press down 4px, sky-blue accent), **Crayon** (Nunito, pastel tiles tinted with their own colour, berry accent, pastel hero). Fonts ship in `fonts/` (Fraunces, Nunito: SIL OFL).
 - Money · Ledger added 2026-10-20 (owner approved on the finxplorer mockup); its data colours are finxplorer's colour-blind-checked category cycle without the violet.
 - New families (notes, health) are added here with the same table row and a contrast check.
+
+## Counter family (decided 2026-11-18)
+For a screen that lives in a room: a kitchen counter, a tablet on a stand, a TV corner. Touch first, read from across the room, glanced at more than used. The owner's gitaway "Stage" look in omxqua's terms (`.oq-family-counter`, contrast-tested like every family).
+
+- **Tones**: `surface-0` is the room (#e3e5ea · night #121316); the stage is `--oq-counter-ground` (#f5f5f7 · #000); cards are white (#1c1c1e at night). Ink #1d1d1f / #f5f5f7; ink-2 #5c5c61 / #a1a1a6 (gitaway's #6e6e73 two steps darker for 4.5:1 on the room). Ink is the accent: the one loud thing is the mic.
+- **Shadows**: one soft family, `--oq-counter-sh1..3` (gitaway's): sh1 for the stage and side cards, sh2 for tiles and the chat bar, sh3 for the tile that matters most. Night swaps them for a faint top highlight and one deep drop. No glass, no blur, no shimmer.
+- **Type for distance**: body 15 px; card titles 16.5 / 650; labels 11.5 / 650 capitals, .07em; live values in mono; the clock `--oq-counter-clock` (54–88 px, weight 250, line-height .9, −.05em).
+- **The Stage pattern** (three columns): **left, passive** (the clock, a quiet Today list, Pinned); **centre, what matters now** (a raised stage, radius 30, padding 14, holding live tiles on an exact grid, the most urgent first and largest); **right, live** (one-line rows that keep ticking: timers, scores). A top bar across the width holds the people (round avatars) and two pills. Columns 1 : 2.75 : 1 (sides at least 200), 18 apart; below 1000 px the right column goes; a phone stacks top, left, centre, right.
+- **The sides recede**: `--oq-counter-shade` lies over the room behind each side column (a band from the window's edge to half a gap short of the stage, its inner top corner 28); the centre reads as in front. Off on a phone.
+- **The chat bar becomes a TV**: under the stage, a white pill 64 high (the orb, a text box "Ask …", a dark round mic). When the assistant explains, the pill grows over the whole stage on the soft spring while the tiles fade out, and shrinks back when she's done.
+- **Motion**: omxqua's press on everything (tiles by size: 0.9 / 0.955 / 0.975); a tile changes size like water (its surface glides to the new place, the words drawn at the final size and faded in, never stretched).
+- In omxcode: `themes/omxqua.mojo` `omxqua_counter(dark)` and `mojoui/stage.mojo`.
 
 ## Motion (Liquid)
 Springs (`--oq-spring-fast` mostly) are for small things under your finger: press squash, segmented thumbs, toggles, drag release. Panels and pop-ups never bounce (owner, 2026-10-20: the detail view must have "very little motion, subtle"). Only `--oq-spring-fast` overshoots, by 2%: you feel it more than see it. `--oq-spring` and `--oq-spring-slow` settle without overshooting (owner, 2026-11-18). **One exception, landing pages only:** `--oq-spring-flip` overshoots about 10% in one visible swing, for Flip compare's hinge and its switch (owner, 2026-11-18: "they look so fluid … so smooth"). Never in app UI.
