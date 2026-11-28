@@ -36,7 +36,8 @@
   --oq-ease-out: cubic-bezier(.3, 0, 1, 1);  /* accelerate: leaving */
   --oq-press-scale: 0.96;
   /* the one overshooting spring (owner, 2026-11-18: "they look so fluid … so smooth"): landing pages only, never in app UI.
-     One visible swing, about 10% past. Flip compare's hinge (src/landing.css, .lp-flip) and its switch thumb. */
+     One visible swing, about 10% past. Flip compare's hinge (src/landing.css, .lp-flip) and its switch thumb.
+     GitAway's own flip curve and timings, kept as they are (owner, 2026-11-28). */
   --oq-spring-flip: cubic-bezier(.34, 1.4, .64, 1);
   --oq-flip-dur: 800ms;     /* the hinge: each face swings over this long */
   --oq-flip-fade: 450ms;    /* the fade runs faster, so the old face is gone before the new one lands */
