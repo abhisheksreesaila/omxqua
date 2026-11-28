@@ -69,10 +69,10 @@ Build this UI in omxqua, a touch-native design language (Material texture, Liqui
 Before writing any markup, read the reference:
 https://raw.githubusercontent.com/abhisheksreesaila/omxqua/main/AGENTS.md
 Link these four files in this order, pinned to a tag:
-https://cdn.jsdelivr.net/gh/abhisheksreesaila/omxqua@v0.1.8/src/fonts.css
-https://cdn.jsdelivr.net/gh/abhisheksreesaila/omxqua@v0.1.8/src/tokens.css
-https://cdn.jsdelivr.net/gh/abhisheksreesaila/omxqua@v0.1.8/src/components.css
-https://cdn.jsdelivr.net/gh/abhisheksreesaila/omxqua@v0.1.8/src/omxqua.js (defer)
+https://cdn.jsdelivr.net/gh/abhisheksreesaila/omxqua@v0.1.9/src/fonts.css
+https://cdn.jsdelivr.net/gh/abhisheksreesaila/omxqua@v0.1.9/src/tokens.css
+https://cdn.jsdelivr.net/gh/abhisheksreesaila/omxqua@v0.1.9/src/components.css
+https://cdn.jsdelivr.net/gh/abhisheksreesaila/omxqua@v0.1.9/src/omxqua.js (defer)
 Put the root classes on <html>: oq-root, oq-light or oq-night, a family
 (oq-family-dev for tools, oq-family-travel for trips, oq-family-kids for children, oq-family-money for money apps),
 and oq-top for the top-island shell. Use only the classes and --oq-* tokens in the
@@ -88,10 +88,10 @@ What I want: <describe the screen>
 Four links and a class:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/abhisheksreesaila/omxqua@v0.1.8/src/fonts.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/abhisheksreesaila/omxqua@v0.1.8/src/tokens.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/abhisheksreesaila/omxqua@v0.1.8/src/components.css">
-<script src="https://cdn.jsdelivr.net/gh/abhisheksreesaila/omxqua@v0.1.8/src/omxqua.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/abhisheksreesaila/omxqua@v0.1.9/src/fonts.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/abhisheksreesaila/omxqua@v0.1.9/src/tokens.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/abhisheksreesaila/omxqua@v0.1.9/src/components.css">
+<script src="https://cdn.jsdelivr.net/gh/abhisheksreesaila/omxqua@v0.1.9/src/omxqua.js" defer></script>
 
 <html class="oq-root oq-light oq-family-travel oq-top">
 ```
@@ -107,7 +107,7 @@ Vendor the files so nothing loads from a third party. Copy `src/` and `fonts/` s
 
 ```sh
 bin/omxqua-sync static/                 # -> static/omxqua/{src,fonts,VERSION}, latest tag
-bin/omxqua-sync static/ --ref v0.1.8    # a specific tag
+bin/omxqua-sync static/ --ref v0.1.9    # a specific tag
 ```
 
 ```html
@@ -127,14 +127,15 @@ The root element also needs `container-type: inline-size; position: relative`. T
 ```
 src/tokens.css       every --oq-* value: core, themes, families, skins, accents
 src/components.css   every reusable part, scoped under .oq-root
-src/landing.css      opt-in product page parts (lp- classes): hero tint and wave, line drawings, bento, roadmap, under the hood
-src/fonts.css        @font-face for Figtree, Geist Mono, Geist, Fraunces, Nunito, Newsreader, Inter
+src/landing.css      opt-in product page parts (lp- classes): hero tint and wave, line drawings, bento, roadmap, under the hood, flip compare
+src/fonts.css        @font-face for Geist, Geist Mono, Fraunces, Nunito, Newsreader, Inter
 src/omxqua.js        press, the self-writing logo, motion helpers (window.Omxqua)
 fonts/               the self-hosted woff2 files and their licences
 docs/index.html      the cover (the live site; shares docs/site.css with research.html)
 docs/showcase.html   Contoso: one app in every theme, web + phone, all the parts
 docs/kit-v1.html     the earlier three-app kit (every family, skin and shell)
 docs/product-page.html  the product page pattern, live (src/landing.css)
+docs/flip.html       flip compare, live: a before and after as a staggered spring hinge (src/landing.css)
 docs/landing.html    the landing layer: Statement, Editorial, Bento
 AGENTS.md            the reference agents (and people) build from
 LANGUAGE.md          the rules and why
@@ -154,7 +155,7 @@ To open the docs pages locally, serve the repo root (`python3 -m http.server`); 
 Semver tags, every change in [CHANGELOG.md](CHANGELOG.md). Renaming or removing a token, class or helper is a breaking change, so pin a tag.
 
 - Code (CSS, JS, docs, scripts): MIT, see [LICENSE](LICENSE).
-- Fonts: Figtree (Erik Kennedy), Geist and Geist Mono (Vercel), Fraunces and Nunito (their authors), each under the SIL Open Font License 1.1. Their licence files sit next to them in `fonts/`; MIT doesn't cover them.
+- Fonts: Geist and Geist Mono (Vercel), Fraunces and Nunito (their authors), each under the SIL Open Font License 1.1. Their licence files sit next to them in `fonts/`; MIT doesn't cover them.
 - No Apple or Microsoft fonts, icons or names. Ours are the Beacon, the nav island and Settle.
 
 </details>

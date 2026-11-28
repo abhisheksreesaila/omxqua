@@ -9,7 +9,7 @@ Don't invent values. Every colour, radius, size and curve is a `--oq-*` token in
 Copy the package into your project with `bin/omxqua-sync <dest-dir>` (see README), then link the four files in this order:
 
 ```html
-<link rel="stylesheet" href="omxqua/src/fonts.css">       <!-- Figtree, Geist Mono, Fraunces, Nunito, Newsreader, Inter (self-hosted) -->
+<link rel="stylesheet" href="omxqua/src/fonts.css">       <!-- Geist, Geist Mono, Fraunces, Nunito, Newsreader, Inter (self-hosted) -->
 <link rel="stylesheet" href="omxqua/src/tokens.css">      <!-- every --oq-* value: themes, families, skins, accents -->
 <link rel="stylesheet" href="omxqua/src/components.css">  <!-- every reusable part, scoped under .oq-root -->
 <script src="omxqua/src/omxqua.js" defer></script>        <!-- press, logo, motion helpers on window.Omxqua (the logo's look is in components.css) -->
@@ -45,7 +45,7 @@ A family sets surfaces, accent, data palette and character for Night and Light. 
 | `sticker` | kids | Nunito, chunky ledge shadows, buttons and tiles press down 4 px (`--oq-press: ledge`) | #4fb3ff / #1971c2 |
 | `crayon` | kids | Nunito, pastel tiles tinted with their own colour, berry accent, cards 28 | #ff8fb8 / #c2185b |
 
-**Reading mode:** add `oq-read` to the root of a page made for long reading (a story, report, grant write-up, landing copy) or to one reading section inside an app: Newsreader headings and big numbers, Inter body at 16 px, Geist Mono unchanged. It works with any family or skin. App UI stays on Figtree.
+**Reading mode:** add `oq-read` to the root of a page made for long reading (a story, report, grant write-up, landing copy) or to one reading section inside an app: Newsreader headings and big numbers, Inter body at 16 px, Geist Mono unchanged. It works with any family or skin. App UI stays on Geist.
 
 **Picked looks (owner, 2026-10-21): Travel apps use `oq-skin-azulejo`; Kids apps use the base Playground (no skin class).** Coast, Golden hour, Sticker and Crayon stay available as alternates. Without a skin class you get the family's base look.
 
@@ -239,7 +239,7 @@ A near-black pill in both themes showing one live activity (icon or progress `.r
 
 Same family, fonts and colours as the app, turned up: huge display type (hero `clamp(64px, 12vw, 168px)`), two-tone headings (claim in ink, continuation in `ink-2`), one idea per screen, 140 px between sections, motion only on scroll (words rise once, sections rise 28 px, the product frame unfolds, a read-along paragraph, numbers count up once), the real app live in an iframe (`showcase.html?bare=1&size=phone&screen=home&theme=…`; `landing.html` still frames the earlier three-app kit, `kit-v1.html`). `docs/landing.html` loads only `fonts.css` and `omxqua.js`; its CSS is its own (`.L` root). Three concepts, `?c=a|b|c`:
 
-- **A · Statement:** Developer · Graphite, night, Figtree 800.
+- **A · Statement:** Developer · Graphite, night, Geist 800.
 - **B · Editorial:** Travel · Azulejo, paper, Fraunces 500 italic hero + 300 numerals.
 - **C · Bento:** Kids · Sticker, light, Nunito 900, tiles holding live parts (Beacon, quest tiles, bars).
 
@@ -259,6 +259,29 @@ Not on landing pages: gradients on text, glass, autoplay video with sound, carou
 | Under the hood | `<div class="lp-stack"><div class="lp-layers"><div class="lp-layer top">…</div><a class="lp-layer" style="--lp-c:…" href>…<div class="nm"><span>role</span><b>name</b></div><p>…</p><span class="go">Its site</span></a>…<div class="lp-layer base">…</div></div><a class="lp-also">…</a></div>` | each layer its own colour; platform dashed at the base |
 
 Live: `docs/product-page.html`.
+
+**Flip compare (opt in, `src/landing.css` + `Omxqua.flip`):** a "why us" section, the familiar way against ours; one per page, at most ~6 cells, the two that matter most `wide` and first, the rest in threes (two wide + three is the usual). Rules and the motion recipe in LANGUAGE.md, Pattern: Flip compare. Live: `docs/flip.html`.
+
+```html
+<section class="lp-flip" data-side="before" style="--lp-c: var(--oq-accent)">
+  <div class="lp-flip-head"><h2>…</h2>
+    <div class="lp-flip-switch" role="group" aria-label="Compare">
+      <span class="lp-flip-thumb" aria-hidden="true"></span>
+      <button type="button" data-to="before" aria-pressed="true">The usual way</button>
+      <button type="button" data-to="after" aria-pressed="false">Contoso</button>
+    </div></div>
+  <div class="lp-flip-grid">
+    <div class="lp-flip-cell wide">
+      <div class="lp-face before"><span class="lab">The price</span><h3>$12 a seat*</h3><p>…</p><div class="vis">…</div></div>
+      <div class="lp-face after" style="--lp-c: var(--oq-data-2)"><span class="lab"><b class="lp-ic"><svg>…</svg></b>Up front</span><h3>…</h3><p>…</p><div class="vis">…</div></div>
+    </div>
+    <!-- more .lp-flip-cell (a third of the row) … -->
+  </div>
+</section>
+<script>addEventListener("DOMContentLoaded", () => Omxqua.flip(document.querySelector(".lp-flip")));</script>
+```
+
+`Omxqua.flip(section, { auto = true, delay = 1400 })` wires the switch (`data-side`, `aria-pressed`, hides the turned-away faces from screen readers), gives each cell its `--i` for the wave, and flips to after once, `delay` ms after the grid is 35% in view, unless the switch was touched. `.vis` sits at the foot of a face; `.lp-spin` is the familiar way's spinner. The hinge uses `--oq-spring-flip`, the only overshooting spring (landing pages only, never app UI).
 
 ## 7. Never
 
@@ -289,6 +312,7 @@ Live: `docs/product-page.html`.
 - 2026-10-24: the showcase is one app, **Contoso** (a made-up trip planner), in every theme, with web and phone side by side per screen and a component | web | phone table. The earlier three-app kit is `docs/kit-v1.html`.
 - 2026-10-24: the cover is dark, in the style of a product launch, and leads with the belief; each micro-interaction is tagged research or taste. A theme is a personality for a kind of app (Tech, Kids, Travel, Money; later Vedic), never only a colour swap; the parts, motion and reading rules under it never change. The showcase opens on Playground · Night.
 - 2026-11-11: product pages (omxlabs.tech): borrowed nuitee.com's principles, kept our look. A tinge of gradient in the hero and a faint line wave; features as line drawings blended into the page that show only what each feature does, each in its own shape; numbers in a bento; Now / Next / Beyond; under the hood. Packaged as `src/landing.css` and `Omxqua.playOnView` / `Omxqua.lineWave`.
+- 2026-11-18: Flip compare, from GitAway's "Why another travel site?" (owner: "they look so fluid … so smooth … I want this in my design language"): a staggered spring hinge for a landing page's before and after. `--oq-spring-flip` is the one overshooting spring, landing pages only. Overrides "only the fast spring overshoots" for that pattern only.
 - 2026-11-15: restrained glass and the sections pill, from GitAway (owner: "I like the restrained glass effect on the cards, and the navigation pattern"; Apple "does it too much"). `.oq-sky` + `.oq-glass` (frosted only over a sky, `.prose` for reading, never glass on glass, solid under reduced transparency) and `.oq-sections` + `.oq-account` for apps with 2 to 4 places. Overrides "no glass on cards" for cards over a sky only.
 - 2026-10-24: kept the crisp look (outlined fields, hairline rows, square mono badges, shadows on tonal buttons) over a softer tinted one; borrowed two things from it: chips without outlines (tinted, accent tint when on) and coloured icons (`.ic-tile`, coloured nav icons), tested at 3:1.
 

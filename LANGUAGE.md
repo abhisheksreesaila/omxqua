@@ -35,7 +35,7 @@ An app only adds to the layer above it, never overrides it.
 - Shape carries state: a pressed control squashes to 0.96 and springs back.
 
 ## Type
-One sans for words, one mono for numbers, ids, paths, commands and every source line; both ship with the app. Tabular, right-aligned numbers in tables. The default pair is **Figtree + Geist Mono** (owner, 2026-11-18: Geist had become the face of every AI-built UI; Figtree is rounder and friendlier and stays readable at small sizes). An app may pick another pair.
+One sans for words, one mono for numbers, ids, paths, commands and every source line; both ship with the app. Tabular, right-aligned numbers in tables. The default pair is **Geist + Geist Mono**. Owner, 2026-11-18: kept after seeing Figtree and Instrument Sans on the real product page, knowing Geist is common in AI-built UIs: it is the crispest and most geometric, and "it makes me feel something that others don't". Distinctiveness comes from the rest of the language, not from swapping the face. An app may pick another pair.
 
 **Reading mode** (`oq-read`, owner 2026-11-13): long reading (story pages, reports, grant write-ups, landing copy, an article inside an app) sets headings and big numbers in **Newsreader** (serif, optical sizes) and body in **Inter** at 16 px, line-height 1.6, about 68 characters a line. Mono stays Geist Mono. App UI (tables, toolbars, chips, settings) stays on Geist: dense screens read faster in it. One huge serif number may open a story page (`.oq-big`).
 
@@ -46,7 +46,7 @@ One sans for words, one mono for numbers, ids, paths, commands and every source 
 - **Contrast**: text 4.5:1 on its surface in Light and Night; `ink-faint` is never text.
 
 ## Families (an app class picks one)
-Each family sets surfaces, accent, data palette and character for Night and Light. Root: `oq-root oq-night|oq-light oq-family-<dev|travel|kids|money>`. All pairs below pass 4.5:1. Live: `docs/showcase.html` (Contoso, one app in every theme, web and phone side by side).
+Each family sets surfaces, accent, data palette and character for Night and Light. Root: `oq-root oq-night|oq-light oq-family-<dev|travel|kids|money|counter>`. All pairs below pass 4.5:1. Live: `docs/showcase.html` (Contoso, one app in every theme, web and phone side by side).
 
 | Family | For | Night | Light | Accent | Character |
 |---|---|---|---|---|---|
@@ -55,6 +55,7 @@ Each family sets surfaces, accent, data palette and character for Night and Ligh
 | **Kids · Playground** (`kids`) | children's apps (questly) | plum #171221 | cream #fff6ea | tangerine #ffad66 / #c2410c | roomy (48 px), cards 22, type 15.5 px, big icon tiles, one hero card, a big "I did it!" button |
 | **Notes · Paper** (`notes`) | notebooks, canvases, writing (Personal Note) | ink-blue night #0d1015, panels #171c24 | warm paper desk #ece7dd, panels #fffdf8 | ink (Paper #1f1b16) · mint #7ee7c8 (Night) · blue #2f6fe0 (Crayon) | the work is the hero: Canvas shell, islands over a dotted desk; display font per skin (Bricolage Grotesque; Night: Instrument Serif italic); content may carry colour (emoji note icons in tinted tiles), chrome stays monochrome |
 | **Money · Ledger** (`money`) | accounts, spending, budgets (finxplorer) | near-black #0d0c12 | cool paper #f1f0f5 | violet #b8aaff / #5b4bd6 | 40 px targets, cards 16, every amount mono and tabular, categories carry the data colours, in / out are ok / bad with the word |
+| **Counter · Stage** (`counter`) | a kitchen counter or a tablet read from across the room (omxcode's Stage, omx) | room #121316, stage black #000, cards #1c1c1e | room #e3e5ea, stage Apple grey #f5f5f7, cards white | ink (#1d1d1f / #f5f5f7) | roomy (48 px), cards 22, type 15 px, a 54–88 px clock; three columns: passive, the stage, live |
 
 Rules:
 - The accent never doubles as a data colour (Travel's "see" is sage, not the teal accent).
@@ -63,8 +64,20 @@ Rules:
 - Money · Ledger added 2026-10-20 (owner approved on the finxplorer mockup); its data colours are finxplorer's colour-blind-checked category cycle without the violet.
 - New families (notes, health) are added here with the same table row and a contrast check.
 
+## Counter family (decided 2026-11-18)
+For a screen that lives in a room: a kitchen counter, a tablet on a stand, a TV corner. Touch first, read from across the room, glanced at more than used. The owner's gitaway "Stage" look in omxqua's terms (`.oq-family-counter`, contrast-tested like every family).
+
+- **Tones**: `surface-0` is the room (#e3e5ea · night #121316); the stage is `--oq-counter-ground` (#f5f5f7 · #000); cards are white (#1c1c1e at night). Ink #1d1d1f / #f5f5f7; ink-2 #5c5c61 / #a1a1a6 (gitaway's #6e6e73 two steps darker for 4.5:1 on the room). Ink is the accent: the one loud thing is the mic.
+- **Shadows**: one soft family, `--oq-counter-sh1..3` (gitaway's): sh1 for the stage and side cards, sh2 for tiles and the chat bar, sh3 for the tile that matters most. Night swaps them for a faint top highlight and one deep drop. No glass, no blur, no shimmer.
+- **Type for distance**: body 15 px; card titles 16.5 / 650; labels 11.5 / 650 capitals, .07em; live values in mono; the clock `--oq-counter-clock` (54–88 px, weight 250, line-height .9, −.05em).
+- **The Stage pattern** (three columns): **left, passive** (the clock, a quiet Today list, Pinned); **centre, what matters now** (a raised stage, radius 30, padding 14, holding live tiles on an exact grid, the most urgent first and largest); **right, live** (one-line rows that keep ticking: timers, scores). A top bar across the width holds the people (round avatars) and two pills. Columns 1 : 2.75 : 1 (sides at least 200), 18 apart; below 1000 px the right column goes; a phone stacks top, left, centre, right.
+- **The sides recede**: `--oq-counter-shade` lies over the room behind each side column (a band from the window's edge to half a gap short of the stage, its inner top corner 28); the centre reads as in front. Off on a phone.
+- **The chat bar becomes a TV**: under the stage, a white pill 64 high (the orb, a text box "Ask …", a dark round mic). When the assistant explains, the pill grows over the whole stage on the soft spring while the tiles fade out, and shrinks back when she's done.
+- **Motion**: omxqua's press on everything (tiles by size: 0.9 / 0.955 / 0.975); a tile changes size like water (its surface glides to the new place, the words drawn at the final size and faded in, never stretched).
+- In omxcode: `themes/omxqua.mojo` `omxqua_counter(dark)` and `mojoui/stage.mojo`.
+
 ## Motion (Liquid)
-Springs (`--oq-spring-fast` mostly) are for small things under your finger: press squash, segmented thumbs, toggles, drag release. Panels and pop-ups never bounce (owner, 2026-10-20: the detail view must have "very little motion, subtle"). Only `--oq-spring-fast` overshoots, by 2%: you feel it more than see it. `--oq-spring` and `--oq-spring-slow` settle without overshooting (owner, 2026-11-18).
+Springs (`--oq-spring-fast` mostly) are for small things under your finger: press squash, segmented thumbs, toggles, drag release. Panels and pop-ups never bounce (owner, 2026-10-20: the detail view must have "very little motion, subtle"). Only `--oq-spring-fast` overshoots, by 2%: you feel it more than see it. `--oq-spring` and `--oq-spring-slow` settle without overshooting (owner, 2026-11-18). **One exception, landing pages only:** `--oq-spring-flip` overshoots about 10% in one visible swing, for Flip compare's hinge and its switch (owner, 2026-11-18: "they look so fluid … so smooth"). Never in app UI.
 
 **Motion budget: the more often something happens, the less it moves.** Most pop-ups get no liquid motion.
 
@@ -117,7 +130,7 @@ Patterns (sidebars, tab bars, segmented controls, sheets, a status pill) are con
 - Never use: SF Symbols, SF Pro or New York fonts (Apple licence limits them to Apple platforms), Segoe UI or Fluent icons, Apple or Microsoft screenshots, sounds or wallpapers.
 - Never name ours after theirs: no "Dynamic Island", "Liquid Glass", "Live Activities", "Mica", "Acrylic". Ours are **Beacon**, **Nav island**, **Settle**.
 - Don't copy a signature shape pixel for pixel (Apple's notch-hugging island geometry); the Beacon floats below the top edge with its own size, radius and content rules.
-- Everything we ship is open: Figtree, Geist and Geist Mono, Fraunces, Nunito, Newsreader, Inter (SIL OFL 1.1); icons drawn in Lucide's style (Lucide is ISC; vendor the real Lucide SVGs with its licence when building); Material's guidelines are free to use. Keep each licence file next to its font (`fonts/`).
+- Everything we ship is open: Geist and Geist Mono, Fraunces, Nunito, Newsreader, Inter (SIL OFL 1.1); icons drawn in Lucide's style (Lucide is ISC; vendor the real Lucide SVGs with its licence when building); Material's guidelines are free to use. Keep each licence file next to its font (`fonts/`).
 
 ## Micro-interactions (decided 2026-10-20)
 - **One press for everything (`src/omxqua.js`):** every tappable thing (buttons, chips, tabs, day chips, rows, tiles, nav items, the logo) squashes on pointer-down and springs back on release; the amount follows size (≤ 48 px 0.90 · ≤ 260 px 0.96 · larger 0.985). Never write per-component `:active` scale rules. A skin may set `--oq-press: ledge` to sink 4 px instead (Sticker). Opt out with `data-nopress`.
@@ -130,7 +143,7 @@ Patterns (sidebars, tab bars, segmented controls, sheets, a status pill) are con
 
 ## Landing layer (marketing pages)
 Same family, fonts and colours as the app, turned up: the app is quiet and dense, the landing page is loud, huge and moves with the scroll. Live: `docs/landing.html` (A Statement, B Editorial, C Bento).
-- **Type:** the family's display font at hero 64–168 px (`clamp(64px, 12vw, 168px)`), section titles 40–88 px, line-height ≤ 1, tracking −4.5 to −5.5 %. Body 19 px, ledes 22–30 px. Figtree 800 (Developer), Fraunces 500 italic hero + 300 numerals (Travel), Nunito 900 (Kids). Fonts self-hosted, never a font CDN.
+- **Type:** the family's display font at hero 64–168 px (`clamp(64px, 12vw, 168px)`), section titles 40–88 px, line-height ≤ 1, tracking −4.5 to −5.5 %. Body 19 px, ledes 22–30 px. Geist 800 (Developer), Fraunces 500 italic hero + 300 numerals (Travel), Nunito 900 (Kids). Fonts self-hosted, never a font CDN.
 - **Two-tone headings:** the claim in ink, its continuation in `ink-2` ("A million rows. *Under a millisecond.*").
 - **One idea per screen,** 140 px between sections, centred column ≤ 1120 px.
 - **Nav:** the app's Top islands, lighter: brand left, a pill of section links centre, one filled CTA right; solid background (no blur).
@@ -165,6 +178,22 @@ For a product's landing page (omxlabs.tech, 2026-11-11). Parts in `src/landing.c
 6. **One quote, as said** (`.lp-quote`, set in italics): verbatim, then the person, why they matter, and where they said it, linked. One testimonial on the page, quiet: it shows the work has been seen, it isn't the pitch. Don't repeat the name elsewhere on the page, and never stretch what it was about.
 7. **Roadmap in three columns** (`.lp-road`): Now (live), Next (building, in order), Beyond (tinted, labelled "not built").
 8. **Under the hood** (`.lp-stack`): the product on top, the parts it's made of below, each its own product in its own colour linking to its site; the platform dashed at the base; a sister product beside it (`.lp-also`). Cross-sells by showing what the product is made of.
+
+## Pattern: Flip compare (opt in)
+For a landing page's "why us" moment, before and after: the familiar way against ours (owner, 2026-11-18, from GitAway's "Why another travel site?": "they look so fluid … so smooth … I want this in my design language"). Parts in `src/landing.css` (`.lp-flip`, coloured by `--lp-c`), wiring in `Omxqua.flip(section)`. Live: `docs/flip.html`.
+1. **One per page,** and it is the page's showpiece: nothing else on the page uses the overshooting spring.
+2. **The before face is the problem people know:** honest, recognisable, a little dull (a tonal surface, `ink-2` words, the headline struck through in `warn`). Never name or picture a competitor; describe the experience, not the company.
+3. **The after face is the real thing:** a `surface-1` card with one shadow step and a coloured icon tile (`.lp-ic`, `--lp-c` per cell). Only what the product does today; mark anything coming as such.
+4. **At most about six cells.** The two that matter most are wide (`.lp-flip-cell.wide`, half the row) and go first; the rest are a third of the row, in threes so no row is left half empty (two wide + three is the usual). Phone: one column.
+5. **The switch always lets people flip back:** two buttons with `aria-pressed`, a thumb that slides on the same spring, 48 px targets on a phone. The faces turned away are hidden from screen readers.
+6. **It opens on before and flips to after once,** about 1.4 s after the grid is 35% in view, unless the person already touched the switch.
+7. **The motion recipe** (keep it exactly; it is why it feels fluid):
+   - Spring: `--oq-spring-flip` (`cubic-bezier(.34, 1.4, .64, 1)`), one visible overshoot; the hinge takes `--oq-flip-dur` (800 ms).
+   - A hinge, not a fade: each cell holds two stacked faces in `perspective: 1400px`, backfaces hidden. The outgoing face tips away on its bottom edge (`rotateX(90deg) translateY(-30px)`, origin `50% 100%`); the incoming swings down from its top edge (`rotateX(-90deg) translateY(30px)` → 0, origin `50% 0`).
+   - A wave: each cell waits `--i × --oq-flip-stagger` (90 ms).
+   - Two speeds: opacity over `--oq-flip-fade` (450 ms, ease), transform over 800 ms on the spring, so the old face is gone before the new one lands.
+   - Only transform and opacity animate (the compositor does it all).
+   - Reduced motion: the flip is instant (no hinge, fade or wave) and the familiar way's spinner (`.lp-spin`) holds still.
 
 ## Pattern: Sections (opt in)
 For an app with **2 to 4 main places** (GitAway: Plan, Book, Family), 2026-11-15. Five or more places, or places that change, use the Top nav pill or the tab bar instead.
