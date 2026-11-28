@@ -34,6 +34,11 @@
   --oq-gentle-out: 150ms;  /* they fade out, never vanish */
   --oq-ease-in: cubic-bezier(.2, 0, 0, 1);   /* decelerate: arriving */
   --oq-ease-out: cubic-bezier(.3, 0, 1, 1);  /* accelerate: leaving */
+  --oq-ease: cubic-bezier(.4, 0, .2, 1);     /* standard: the logo writing itself */
+  --oq-press-down: 110ms; --oq-press-ease: ease-out; /* press: the squash under the finger (the spring back is --oq-spring-fast) */
+  --oq-settle: 280ms;      /* a panel or view arrives: fade + 12px rise */
+  --oq-squish: 420ms; --oq-squish-ease: ease-out; /* a segmented thumb stretches as it travels, an even wobble */
+  --oq-write: 900ms; --oq-write-icon: 700ms; /* the logo writes itself (letters, then an icon's strokes) */
   --oq-press-scale: 0.96;
   /* the one overshooting spring (owner, 2026-11-18: "they look so fluid … so smooth"): landing pages only, never in app UI.
      One visible swing, about 10% past. Flip compare's hinge (src/landing.css, .lp-flip) and its switch thumb.
@@ -184,7 +189,7 @@
   --oq-accent:#ff8fb8; --oq-on-accent:#2a0a18; --oq-data-1:#8ab8ff; --oq-data-2:#7ee2a1; --oq-data-3:#ffe066; --oq-data-4:#ffb086; --oq-data-5:#c4aaff; --oq-data-6:#7fdff0; }
 .oq-skin-crayon { --oq-radius-card: 28px; --oq-beacon-accent: #ff8fb8; }
 
-/* ---- one accent per app: fills the one loud button per card and the focus ring, nothing else ---- */
+/* ---- one accent per app: fills the one loud button per screen and the focus ring, nothing else ---- */
 .oq-night.oq-app-ink   { --oq-accent: #ededef; --oq-on-accent: #0b0b0d; }
 .oq-light.oq-app-ink   { --oq-accent: #0b0b0d; --oq-on-accent: #ffffff; }
 .oq-light.oq-app-teal   { --oq-accent: #0b6e69; --oq-on-accent: #ffffff; } .oq-night.oq-app-teal   { --oq-accent: #4fd1c5; --oq-on-accent: #0b0b0d; }

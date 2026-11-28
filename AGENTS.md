@@ -49,7 +49,7 @@ A family sets surfaces, accent, data palette and character for Night and Light. 
 
 **Picked looks (owner, 2026-10-21): Travel apps use `oq-skin-azulejo`; Kids apps use the base Playground (no skin class).** Coast, Golden hour, Sticker and Crayon stay available as alternates. Without a skin class you get the family's base look.
 
-Colour rules: one accent per app, used only for the one loud button per card and the focus ring. Data colours (`--oq-data-1..6`) are for series and kinds and never double as the accent. States (`ok`, `warn`, `bad`, `info`) always come with the word. `--oq-ink-faint` is never text.
+Colour rules: one accent per app, used only for the one loud button per screen and the focus ring. Data colours (`--oq-data-1..6`) are for series and kinds and never double as the accent. States (`ok`, `warn`, `bad`, `info`) always come with the word. `--oq-ink-faint` is never text.
 
 ## 3. Components
 
@@ -61,7 +61,7 @@ Every part below has hover, press, focus and disabled states built in. Focus is 
 <button class="btn tonal">Preview</button> <button class="btn text">Cancel</button>
 <button class="btn tonal icon" aria-label="Search"><svg class="ico">…</svg></button>
 ```
-States: hover = state-layer tint (fill lifts 1 px to shadow-2); `[disabled]` = 45% and no pointer. Rule: **one `.fill` per card**, with a specific verb ("Serve qwen2.5-0.5b", never "Submit"); the rest tonal or text. Pill shape = tappable.
+States: hover = state-layer tint (fill lifts 1 px to shadow-2); `[disabled]` = 45% and no pointer. Rule: **one `.fill` per screen** (2026-11-28), with a specific verb ("Serve qwen2.5-0.5b", never "Submit"); the rest tonal or text. Pill shape = tappable.
 
 **Flat inside panels:** put `.oq-flat` on a panel, blade, sheet or command bar and its buttons sit on the surface: no shadow, no hover lift, tonal gets a state tint. Elevation is for things that float (islands, the Beacon, menus), not buttons on a card.
 
@@ -194,7 +194,7 @@ All shells share one markup; root classes pick the layout.
 - **Dock (`oq-dock`):** the nav pill floats at the bottom centre (the same pill as the phone tab bar), Beacon top centre, brand island top left.
 - **Top nav pill (`.topnav`):** 4 items at rest plus `+N`; `+N` widens it to all items; it folds back 3.5 s after the pointer leaves. Call `Omxqua.layoutTopnav(nav)` after render; on `+N` call `Omxqua.openTopnav(nav, true)`; on pointer-out `Omxqua.foldTopnavLater(nav)`; on pointer-over `Omxqua.holdTopnav(nav)`. Items need `data-i` (0…n) and the `+N` button `data-more`.
 - **Phone (container ≤ 640 px), every shell:** the floating tab bar `.tabbar` (3 to 5 items, **icon + label at rest, icons only while scrolling down**: `omxqua.js` sets `.oq-tabs-min` on the root as `.main` or the page scrolls down past 60 px and clears it on the way up; keep the label text and `aria-label` in each button; accent thumb `.tb-thumb` via `Omxqua.placeThumb`) at the bottom. The thumb is liquid: it stretches as it moves, and you can hold the bar and slide (the thumb lifts, follows the finger and drops on the tab you let go over; `omxqua.js` clicks that tab for you); `.side`, `.topnav` and `.brand-isl` hide; grids stack. Never a hamburger for main nav.
-- **Phone counterparts (container ≤ 640 px, same markup):** menu and select list → action sheet along the bottom edge (44 px rows, no shortcut hints; closing on a tap outside is your JS, as on desktop); tooltip → none (icon buttons carry `aria-label`); dialog → actions stack full width, verb on top; toast → above the tab bar; fields → 16 px text (iOS zooms below that); buttons → at least 44 px tall (`.sm` excepted, except Undo in a toast); `.xbtn` keeps its 32 px circle with a 44 px hit area. Touch screens (`hover: none`) get no hover lift or tint. See them side by side in the showcase's **Components** view (`showcase.html?opt=t`): component | web | phone.
+- **Phone counterparts (container ≤ 640 px, same markup):** menu and select list → action sheet along the bottom edge (44 px rows, no shortcut hints; closing on a tap outside is your JS, as on desktop); tooltip → none (icon buttons carry `aria-label`); dialog → actions stack full width, verb on top; toast → above the tab bar; fields → 16 px text (iOS zooms below that); every `--oq-target` becomes 48 px whatever the family (2026-11-28, so buttons, chips, fields and nav rows grow with it; `.sm` stays 8 px smaller); `.xbtn` keeps its 32 px circle with a 44 px hit area. Touch screens (`hover: none`) get no hover lift or tint. See them side by side in the showcase's **Components** view (`showcase.html?opt=t`): component | web | phone.
 - **Brand (`.brand-isl`):** `.mark` (letters or an icon) and the name in the display face, sitting straight on the page: no pill, no shadow. Once content scrolls under it (`.main` or the page scrolled past 4 px), `omxqua.js` adds `.oq-scrolled` to the root and the brand frosts over with the nav glass, so the name stays readable.
 - **Glass:** the nav pill, tab bar and sections pill are frosted (`--oq-glass-mix` 58% of surface-2, `--oq-glass-blur`); they fall back to solid surface-2 under reduced transparency. Cards may be frosted only over a sky (`.oq-glass`, §3).
 - **Sections pill (`.oq-sections`) + avatar (`.oq-account`), for an app with 2 to 4 main places** (2026-11-15; LANGUAGE.md, Pattern: Sections). Use instead of `.topnav` and `.tabbar`, with the brand island:
@@ -330,8 +330,8 @@ These live only in `docs/kit-v1.html`, the earlier three-app kit (inline CSS, de
 ## 10. Verify a screen
 
 1. **Contrast:** text 4.5:1 on its surface in Night and Light (`ink-2` included); a data colour behind text 4.5:1, behind an icon only 3:1.
-2. **Touch targets:** at least the family's `--oq-target`: Developer 34 px, Travel 40 px, Kids 48 px (base 36 px; 44 px on consumer phone screens).
+2. **Touch targets:** at least the family's `--oq-target`: Developer 34 px, Travel 40 px, Kids 48 px (base 36 px); 48 px for every family on a phone. Add `oq-liquid` to the root for full liquid motion on a laptop (canvases, maps, matrices).
 3. **Phone at 390 px:** tab bar visible, nothing overflows sideways, grids stacked, cards scroll inside.
 4. **Reduced motion:** turn it on in DevTools (Rendering → prefers-reduced-motion); nothing springs, everything still opens in the right place.
-5. **Rules:** one filled button per card, Developer cards end in a source line, no glass (except the nav islands and `.oq-glass` over `.oq-sky`), no gradients (except the sky), emoji icons or `:active` scale rules.
+5. **Rules:** one filled button per screen, no ellipsis on words that carry meaning, no literal durations (read `--oq-*` tokens), Developer cards end in a source line, no glass (except the nav islands and `.oq-glass` over `.oq-sky`), no gradients (except the sky), emoji icons or `:active` scale rules.
 6. **Compare:** put it next to `docs/showcase.html` in the same theme (`?opt=a&theme=azulejo&mode=light&screen=home`); every screen there shows web and phone side by side.

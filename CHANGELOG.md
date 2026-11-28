@@ -2,7 +2,7 @@
 
 All notable changes to omxqua. Versions follow [semver](https://semver.org); each release is a git tag.
 
-## v0.1.9 · 2026-11-18
+## v0.1.9 · 2026-11-28
 - **Flip compare** (opt in, owner 2026-11-18, from GitAway's "Why another travel site?": "they look so fluid … so smooth … I want this in my design language"): a landing page's before and after as a staggered spring hinge. `src/landing.css` (`.lp-flip`, `.lp-flip-switch` + `.lp-flip-thumb`, `.lp-flip-grid`, `.lp-flip-cell(.wide)`, `.lp-face.before` / `.lp-face.after`, `.lp-ic`, `.lp-spin`): each cell's two faces share one grid area; the outgoing face tips away on its bottom edge, the incoming swings down from its top edge, in 1400 px perspective, 90 ms apart per cell; opacity 450 ms, transform 800 ms, nothing else animates. Phone: one column, a full-width switch with 48 px targets. Reduced motion: instant, the spinner still. Rules in LANGUAGE.md (Pattern: Flip compare), markup in AGENTS §6, live in `docs/flip.html` (Night and Light).
 - **Tokens:** `--oq-spring-flip` (`cubic-bezier(.34, 1.4, .64, 1)`), `--oq-flip-dur` 800 ms, `--oq-flip-fade` 450 ms, `--oq-flip-stagger` 90 ms. The flip spring is the one overshooting spring besides the tap spring: about 10%, landing pages only, never in app UI (LANGUAGE.md, Motion). These are GitAway's own flip settings, kept as they are (owner, 2026-11-28).
 - `omxqua.js`: `Omxqua.flip(section, { auto = true, delay = 1400 })` wires the switch (`data-side`, `aria-pressed`, turned-away faces `aria-hidden`), sets each cell's `--i`, and flips to after once, 1.4 s after the grid is 35% in view (or fills 35% of the screen, for a grid taller than a phone's screen), never after the person has touched the switch.
@@ -12,6 +12,12 @@ All notable changes to omxqua. Versions follow [semver](https://semver.org); eac
 - **The layer list loses its coloured stripe:** `.lp-layer.top` is a flat 10% tint of its colour with a tinted outline, and the small label is the layer colour pulled toward ink (it was 4.3:1 on the dark tint).
 - **Avatars are tonal:** set the colour with `--c` (`style="--c:var(--oq-data-1)"`). An 18% tint with initials pulled toward ink by `--oq-avatar-mix` (55%; 45% in Playground Light). White initials on light data colours fell to 1.4:1.
 - Showcase: its page paragraph style (`.sc-row > p`) no longer reaches into the mock apps (a dialog and glass prose read 2.3 to 2.8:1).
+- **From GitAway's Liquid Motion and Stage v2** (owner, 2026-11-28; Geist and omxqua's accents stay):
+  - Every timing in `omxqua.js` is a token: new `--oq-ease`, `--oq-press-down` 110 ms + `--oq-press-ease`, `--oq-settle` 280 ms, `--oq-squish` 420 ms + `--oq-squish-ease` (both keep their old `ease-out`), `--oq-write` 900 ms, `--oq-write-icon` 700 ms; settle, gentle, toast, press and logo read them instead of literal numbers.
+  - `oq-liquid` on the root opts a laptop into the phone's full motion: `Omxqua.grow` (the avatar menu) grows out of its trigger instead of fading.
+  - A 48 px touch floor on a phone for every family (Developer's 34 px and Travel's and Money's 40 px were for a mouse; the family and `oq-compact` classes go on the root, as AGENTS.md says).
+  - Rules: one bold action per screen (was per card); never truncate words that carry meaning.
+  - Tests: `tests/liquid.test.cjs` (no literal durations or easings, every token the script reads exists, the phone floor); `tests/patterns.test.cjs` checks `oq-liquid` and that `settle()` follows a retuned `--oq-settle`; no doc still says "one per card".
 - Tests: `tests/taste.test.cjs` (Geist stays, springs, stripe, the showcase leak, the avatar API); `tests/contrast.test.cjs` checks avatar initials 4.5:1 in every family, skin and theme.
 
 ## v0.1.8 · 2026-11-15

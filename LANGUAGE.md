@@ -24,7 +24,7 @@ An app only adds to the layer above it, never overrides it.
     - **Text stays 4.5:1** on the sky itself (page titles sit on it), on a glass card and on the pill, all along the gradient, in every family and skin (`tests/contrast.test.cjs`). Sticker Light gets a paler sky because its `ink-2` is the lightest.
     - **`prefers-reduced-transparency`** (and a browser that can't blur): every glass card and the pill turn solid.
     - Menus stay opaque even over a sky: they open over cards, and that would be glass on glass.
-- **Every part has a phone counterpart** (decided 2026-10-21), from the same markup: menus and selects open as an action sheet along the bottom, tooltips give way to `aria-label`, dialog actions stack full width, toasts sit above the tab bar, fields use 16 px text, buttons are at least 44 px tall, and touch screens get no hover effects. The islands stick (`position: fixed`); the bare logo frosts once content scrolls under it. The showcase's Components view shows each pair.
+- **Every part has a phone counterpart** (decided 2026-10-21), from the same markup: menus and selects open as an action sheet along the bottom, tooltips give way to `aria-label`, dialog actions stack full width, toasts sit above the tab bar, fields use 16 px text, every target is 48 px whatever the family (owner, 2026-11-28, from GitAway's Stage v2: Developer's 34 px is for a mouse), and touch screens get no hover effects. The islands stick (`position: fixed`); the bare logo frosts once content scrolls under it. The showcase's Components view shows each pair.
 - **Phone tab bar: labels at rest, icons only while scrolling down** (decided 2026-10-21, revised the same day: icons alone get guessed wrong, see `docs/research.html`). At rest each tab is a 22 px icon over a 10.5 px label (68 × 52 px); scrolling down past 60 px shrinks it to icons only (54 × 44 px, never below the family target), scrolling up or reaching the top brings the labels back (our take on iOS 26's opt-in collapsing tab bar). The label stays the accessible name. Its thumb is liquid: it stretches along the way when it moves and settles with a small wobble, and the bar can be dragged (thumb lifts and follows the finger, release picks the tab).
 - **No gradients on chrome**, on any platform.
 - Hover, press and selected are Material state layers: ink at 8% / 12% / 16% over the surface (`rgb(var(--oq-state) / .08)`), never a new colour.
@@ -40,7 +40,7 @@ One sans for words, one mono for numbers, ids, paths, commands and every source 
 **Reading mode** (`oq-read`, owner 2026-11-13): long reading (story pages, reports, grant write-ups, landing copy, an article inside an app) sets headings and big numbers in **Newsreader** (serif, optical sizes) and body in **Inter** at 16 px, line-height 1.6, about 68 characters a line. Mono stays Geist Mono. App UI (tables, toolbars, chips, settings) stays on Geist: dense screens read faster in it. One huge serif number may open a story page (`.oq-big`).
 
 ## Colour
-- **One accent per app**, set by its family (below) or `oq-app-ink | teal | amber | violet | sage | rose`. `ink` is near-black in Light, near-white in Night. The accent fills the one loud button per card and the focus ring, nothing else.
+- **One accent per app**, set by its family (below) or `oq-app-ink | teal | amber | violet | sage | rose`. `ink` is near-black in Light, near-white in Night. The accent fills the one loud button per screen and the focus ring, nothing else.
 - **Data palette** (`--oq-data-1..6`), separate from the accent: chart series, model signals, kinds. A thing keeps its data colour everywhere.
 - **States** ok, warn, bad, info: always with the word, never colour alone.
 - **Contrast**: text 4.5:1 on its surface in Light and Night; `ink-faint` is never text.
@@ -90,6 +90,8 @@ Springs (`--oq-spring-fast` mostly) are for small things under your finger: pres
 When in doubt, drop a tier. Also:
 - Press: 0.96 squash on `--oq-spring-fast`. Hover (laptop): one tone + one shadow step.
 - Reorder and filter keep identity: items slide to new places (FLIP), they don't jump.
+- **Every timing is a token** (owner, 2026-11-28, from GitAway): `omxqua.js` and your own code read durations and easings from `--oq-*` tokens, never literal numbers, so a family or skin retunes motion in one place. `tests/liquid.test.cjs` holds `omxqua.js` to it.
+- **Liquid on a laptop is opt in:** a laptop gets the calm tiers above. Put `oq-liquid` on the root (GitAway's `data-liquid`) and menus grow out of their trigger on a laptop too, as on a phone: for canvases, maps and matrices, never for forms and settings.
 - An expanding card grows where it sits; the others make way.
 - Drag follows the finger 1:1, keeps momentum on release, rubber-bands at edges (the designer skill's `touch.md`).
 - Live numbers and traces update in place, never bounce.
@@ -107,7 +109,9 @@ Never a hamburger for main nav on phone. Top bar: mark, name, trust and speed ba
 
 ## Everyday parts
 Each with hover, press, focus, disabled and error states:
-- Buttons: one filled accent button per card, with a specific verb ("Serve qwen2.5-0.5b", not "Submit"); the rest tonal or text. Inside a panel, blade or command bar (`.oq-flat`) buttons are flat: no shadow, no hover lift (owner, 2026-10-20: "the button can be flat… no elevation in the detail view").
+- **One bold action per screen** (owner, 2026-11-28, from GitAway's Stage v2): a screen has one filled accent button; other cards use tonal or text buttons.
+- **Never truncate words that carry meaning** (a name, a price, a status, an error): wrap them. An ellipsis is only for things the person can open in full (a file path, a long title in a list row with its own page).
+- Buttons: one filled accent button per screen, with a specific verb ("Serve qwen2.5-0.5b", not "Submit"); the rest tonal or text. Inside a panel, blade or command bar (`.oq-flat`) buttons are flat: no shadow, no hover lift (owner, 2026-10-20: "the button can be flat… no elevation in the detail view").
     - The detail (owner-approved 2026-10-20): pill shape; filled = accent + `shadow-1`, hover lifts 1px to `shadow-2`; tonal = `surface-2` + `shadow-1`; text = no fill; every button gets a state-layer tint on hover and a 0.96 squash on press (`--oq-spring-fast`).
 - Fields: label above, help line below, the error as a sentence under the field.
 - Chips: no outline; off is a light state tint, on is a tint of the accent with ink text (decided 2026-10-24).

@@ -76,7 +76,7 @@ https://cdn.jsdelivr.net/gh/abhisheksreesaila/omxqua@v0.1.9/src/omxqua.js (defer
 Put the root classes on <html>: oq-root, oq-light or oq-night, a family
 (oq-family-dev for tools, oq-family-travel for trips, oq-family-kids for children, oq-family-money for money apps),
 and oq-top for the top-island shell. Use only the classes and --oq-* tokens in the
-reference. One filled button per card, no glass (except an oq-glass card over oq-sky),
+reference. One filled button per screen, no glass (except an oq-glass card over oq-sky),
 no gradients, no emoji icons,
 no :active scale rules. Check it at 390 px wide and on desktop, in light and night.
 

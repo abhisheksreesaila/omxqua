@@ -51,7 +51,7 @@ The app's root element also needs `container-type: inline-size; position: relati
 ## 4. The rules that matter most
 
 - Use `--oq-*` tokens for every colour, radius, size and curve. Never invent a value.
-- One accent per app, used only for the one filled button in a card and the focus ring. One `.fill` per card, with a specific verb ("Start a trip", not "Submit").
+- One accent per app, used only for the one filled button on a screen and the focus ring. One `.fill` per screen, with a specific verb ("Start a trip", not "Submit").
 - `omxqua.js` owns press. Never write `:active { transform: scale(…) }`.
 - Motion budget: springs only for small things under the finger. Panels and details settle (fade + 12 px, no bounce); menus and toasts get a gentle 220 ms; repeated or live items get none.
 - Focus is a 2 px accent ring, keyboard only (`:focus-visible`), built in. Never remove it. Open menus with `Omxqua.gentleIn(menu, trigger)` so they grow from their button.

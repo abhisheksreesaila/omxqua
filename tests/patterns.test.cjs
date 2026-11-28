@@ -35,8 +35,8 @@ test("the current section is aria-current in the accent; section links get the p
 });
 
 /* ---- a fake DOM just big enough for the menu: elements, simple selectors, events, focus, animate ---- */
-function dom({ reduce, width }) {
-  const TOK = { "--oq-spring": "linear(0, 1)", "--oq-spring-dur": "450ms", "--oq-gentle-in": "220ms", "--oq-gentle-out": "150ms", "--oq-ease-in": "cubic-bezier(.2, 0, 0, 1)", "--oq-ease-out": "cubic-bezier(.3, 0, 1, 1)" };
+function dom({ reduce, width, rootCls = "" }) {
+  const TOK = { "--oq-spring": "linear(0, 1)", "--oq-spring-dur": "450ms", "--oq-gentle-in": "220ms", "--oq-gentle-out": "150ms", "--oq-ease-in": "cubic-bezier(.2, 0, 0, 1)", "--oq-ease-out": "cubic-bezier(.3, 0, 1, 1)", "--oq-settle": "333ms" };
   const anims = [], on = {};
   const one = (el, s) => { /* tag, .class, [attr], [attr="v"], :not([attr]) */
     s = s.trim(); let rest = s.replace(/:not\(\[([\w-]+)\]\)/g, (m, a) => { if (el.attrs[a] !== undefined) rest = null; return ""; });
@@ -66,7 +66,7 @@ function dom({ reduce, width }) {
   const mi = n => new El("button", { role: "menuitem" }, "mi").add(new El("span", { name: n }));
   const menu = new El("div", { role: "menu", id: "m", hidden: "" }, "menu").add(mi("Profile"), mi("Settings"), mi("Sign out"));
   const outside = new El("main", {}, "main");
-  const root = new El("div", {}, "oq-root").add(new El("div", {}, "oq-account").add(btn, menu), outside);
+  const root = new El("div", {}, ("oq-root " + rootCls).trim()).add(new El("div", {}, "oq-account").add(btn, menu), outside);
   const doc = { documentElement: root, activeElement: null, getElementById: id => root.all().find(e => e.attrs.id === id) || null, querySelectorAll: s => root.querySelectorAll(s) };
   const ctx = { document: doc, innerWidth: width, devicePixelRatio: 1, setTimeout, clearTimeout, requestAnimationFrame: f => setTimeout(f, 0), performance,
     matchMedia: q => ({ matches: reduce && /reduced-motion/.test(q) }), MutationObserver: class { observe() {} }, IntersectionObserver: class { observe() {} },
@@ -120,6 +120,18 @@ test("a laptop: the menu is a calm fade, nothing grows", () => {
   const a = d.anims[0];
   assert.strictEqual(JSON.stringify(a.kf.map(k => Object.keys(k))), JSON.stringify([["opacity"], ["opacity"]]));
   assert.strictEqual(a.opts.duration, 220); assert.strictEqual(a.opts.easing, "cubic-bezier(.2, 0, 0, 1)");
+});
+test("a laptop under .oq-liquid: the menu grows out of the avatar like on a phone (GitAway's data-liquid)", () => {
+  const d = dom({ reduce: false, width: 1280, rootCls: "oq-liquid" });
+  d.fire("click", d.btn);
+  const a = d.anims[0];
+  assert.match(a.kf[0].clipPath, /^inset\(/); assert.strictEqual(a.opts.easing, "linear(0, 1)"); assert.strictEqual(a.opts.duration, 450);
+});
+test("motion timings come from tokens: retune --oq-settle and settle() follows", () => {
+  const d = dom({ reduce: false, width: 390 });
+  d.Omxqua.settle(d.outside);
+  const a = d.anims.at(-1);
+  assert.strictEqual(a.opts.duration, 333); assert.strictEqual(a.opts.easing, "cubic-bezier(.2, 0, 0, 1)");
 });
 test("the sky outranks a plain root background (.oq-root.oq-sky, not :where)", () => {
   assert.match(css, /^\.oq-root\.oq-sky, :where\(\.oq-root\) \.oq-sky \{ background: linear-gradient\(180deg, var\(--oq-sky-1\), var\(--oq-sky-2\) 55%, var\(--oq-sky-3\)\); \}/m);

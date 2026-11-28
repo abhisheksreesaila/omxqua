@@ -134,7 +134,7 @@ One design language for every app, phone and web. Opaque tonal surfaces, Materia
 - Developer body 13.5px; Travel 14px; Kids 15.5px with 32px titles.
 
 ## Colour
-- **One accent per app**; it fills the one loud button per card and the focus ring, nothing else. Developer accent = ink (near-black in Light, near-white in Night).
+- **One accent per app**; it fills the one loud button per screen and the focus ring, nothing else. Developer accent = ink (near-black in Light, near-white in Night).
 - **Data palette** data-1..6 is separate from the accent: chart series and kinds. A thing keeps its data colour everywhere. Never reuse the accent as a data colour.
 - States ok / warn / bad / info always come with the word, never colour alone.
 - Text is 4.5:1 on its surface. ink-faint is never text. A data colour used as a fill behind text must reach 4.5:1 with its text.
@@ -157,7 +157,7 @@ Skins (same components, different surface and type): Travel **Azulejo** (paper +
 
 ## Signature components
 - **Beacon**: a near-black pill near the top (both themes) showing one live activity (a build, a flight, a timer): icon or progress ring + label + one mono value. Tapping morphs it into a card with details and up to 3 actions. One per app; hidden when nothing is live.
-- **Buttons**: pill. Filled = accent + shadow-1 with a specific verb ("Publish 0.3.0", not "Submit"); one filled button per card. Tonal = surface-2 + shadow-1. Text = no fill.
+- **Buttons**: pill. Filled = accent + shadow-1 with a specific verb ("Publish 0.3.0", not "Submit"); one filled button per screen. Tonal = surface-2 + shadow-1. Text = no fill.
 - **Field**: outlined, 10px radius, floating label that sits inside and floats into a gap in the border on focus; help line below; error as a sentence under the field in bad red. No filled or underlined fields.
 - **Close button**: a 32px circle with a 16px x icon, top-right. Never a text glyph.
 - **Tables**: hairline rows, mono right-aligned numbers, sticky header; long lists scroll inside their card.
