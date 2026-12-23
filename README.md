@@ -131,6 +131,7 @@ The root element also needs `container-type: inline-size; position: relative`. T
 src/tokens.css       every --oq-* value: core, themes, families, skins, accents
 src/components.css   every reusable part, scoped under .oq-root
 src/paper.css        Editorial paper: the default style for pages people read (paper-dark.css makes it dark)
+src/paper-skin.css   the same paper for a page already built on omxqua tokens and parts (docs, tables, demos)
 src/landing.css      opt-in product page parts (lp- classes): hero tint and wave, line drawings, bento, roadmap, under the hood, flip compare
 src/fonts.css        @font-face for Geist, Geist Mono, Fraunces, Nunito, Newsreader, Inter
 src/omxqua.js        press, the self-writing logo, motion helpers (window.Omxqua)
