@@ -31,3 +31,14 @@ test("the guides name it as the default for pages people read", () => {
   for (const f of ["AGENTS.md", "skills/omxqua/SKILL.md"]) assert.match(read(f), /src\/paper\.css/, f);
   for (const f of ["LANGUAGE.md", "AGENTS.md", "review/DESIGN.md"]) assert.doesNotMatch(read(f), /## (\d+\. )?Landing layer/, f);
 });
+test("paper-skin.css: words, accents and status colours are 4.5:1 on both papers, light and night, and its fonts exist", () => {
+  const css = read("src/paper-skin.css");
+  for (const u of [...css.matchAll(/url\(([^)]+)\)/g)].map(m => m[1])) assert.ok(fs.existsSync(path.join(at("src"), u)), u);
+  for (const [theme, acc] of [["light", "paper-accent"], ["night", "paper-accent-dark"]]) {
+    const v = Object.fromEntries([...css.match(new RegExp(`oq-paper\\.oq-${theme} \\{([^}]*)\\}`))[1].matchAll(/--oq-([\w-]+): (#[0-9a-f]{6})/g)].map(m => [m[1], m[2]]));
+    const accents = [...css.matchAll(new RegExp(`--${acc}: (#[0-9a-f]{6})`, "g"))].map(m => m[1]);
+    assert.ok(accents.length >= 3);
+    const words = [v.ink, v["ink-2"], ...accents, ...(theme === "light" ? [v.ok, v.warn, v.bad, v.info] : [])];
+    for (const on of ["surface-0", "surface-1"]) for (const c of words) assert.ok(ratio(c, v[on]) >= 4.5, `${theme} ${c} on ${on}: ${ratio(c, v[on]).toFixed(2)}`);
+  }
+});

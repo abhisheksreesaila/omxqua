@@ -4,6 +4,7 @@ All notable changes to omxqua. Versions follow [semver](https://semver.org); eac
 
 ## v0.2.0 · 2026-12-23
 - **Editorial paper is the default for pages people read** (owner, 2026-12-23): `src/paper.css`, and `src/paper-dark.css` for a dark page. Warm paper, light Newsreader headlines, Geist body at 18 to 20 px, one accent, essay layout, no motion on scroll. App screens don't change.
+- **New: `src/paper-skin.css`**, paper for a page already built on the tokens and components (docs with tables, charts and demos): `oq-paper oq-light` on the root. Warm paper dark when the page offers `oq-night`.
 - **The loud landing layer is retired:** `docs/landing.html` stays for reference. The opt-in parts in `src/landing.css` still work, so flip compare and existing pages are unaffected.
 - **Changed:** `oq-read` now sets its body in Geist at 18 px (it was Inter at 16 px), to match paper. Inter still ships in `fonts/`.
 - The cover, the details and the research pages are on paper.

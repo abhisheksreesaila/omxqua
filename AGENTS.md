@@ -241,8 +241,8 @@ The default for product pages, articles, reports, profiles and docs (owner, 2026
 
 ```html
 <link rel="stylesheet" href="omxqua/src/paper.css">        <!-- fonts, colours, type, layout; needs nothing else -->
-<!-- dark page: also link omxqua/src/paper-dark.css after it -->
 <style>:root{--accent:#1d7443}</style>                      <!-- 4.5:1 on #faf9f4 and #f0efe8 -->
+<!-- dark page: replace the <style> line with <link rel="stylesheet" href="omxqua/src/paper-dark.css">; it sets its own accent, and a light page's accent is too dark on it -->
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap mast"><a class="brand" href="./">name</a><nav><a href="#how">How it works</a></nav><a class="solid" href="#get">Get it</a></header>
@@ -253,7 +253,9 @@ The default for product pages, articles, reports, profiles and docs (owner, 2026
 <footer class="wrap"><div class="row"><a href="…">…</a></div><p>licence, affiliation</p></footer>
 ```
 
-Also in the file: `.three` (three short columns), `.index` (a contents list of links), `.rates` (a few measured numbers with their conditions), `.quote`, `.duo` (before and after), `.apps` (a gallery), `.tour` + `.seg` + `.read` (step through screens), `table`, `details`, `pre`. To put live omxqua parts on the page, link `components.css` **before** `paper.css` and wrap each part in its own `oq-root` element. `docs/index.html` does this.
+Also in the file: `.three` (three short columns), `.index` (a contents list of links), `.rates` (a few measured numbers with their conditions), `.quote`, `.duo` (before and after), `.apps` (a gallery), `.tour` + `.seg` + `.read` (step through screens), `table`, `details`, `pre`. To put live omxqua parts on the page, link `fonts.css`, `tokens.css` and `components.css` **before** `paper.css`, add `omxqua.js` with `defer`, and wrap each part in its own `oq-root` element. `docs/index.html` does this.
+
+**An existing page built on the tokens** (docs with tables, charts, demos): keep its markup, link `src/paper-skin.css` after `components.css`, and put `oq-root oq-light oq-paper` on the root with `--paper-accent` set (`--paper-accent-dark` too if the page offers `oq-night`). It brings the colours, the headline type, and a masthead (`.pmast`), page row (`.ppages`) and footer (`.pfoot`).
 
 Not on these pages: motion on scroll, cards around everything, rows of big numbers, gradients, glass, uppercase labels, bold display type, autoplay video with sound, carousels. `docs/landing.html` holds the earlier loud layouts, for reference only.
 

@@ -80,6 +80,9 @@ reference. One filled button per screen, no glass (except an oq-glass card over 
 no gradients, no emoji icons,
 no :active scale rules. Check it at 390 px wide and on desktop, in light and night.
 
+If it is a page people read (a product page, article, report or docs) rather than an app screen, use Editorial paper
+instead (AGENTS.md section 6): link only https://cdn.jsdelivr.net/gh/abhisheksreesaila/omxqua@v0.2.0/src/paper.css
+
 What I want: <describe the screen>
 ```
 
