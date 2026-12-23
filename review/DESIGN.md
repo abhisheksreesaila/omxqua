@@ -168,5 +168,5 @@ Skins (same components, different surface and type): Travel **Azulejo** (paper +
 ## Motion budget (for handoff; static screens show the resting state)
 The more often something happens, the less it moves. Springs only for small things under the finger (press squash 0.96, toggles, segmented thumbs). Panels and sheets settle (fade + 12px slide, 280ms, no bounce). Menus and popovers are gentle (220ms fade + 4px drop). Keyboard-driven and live data: instant. No ripples, no halos.
 
-## Landing layer (marketing pages)
-Same family, turned up: hero type 64–168px at line-height ≤ 1 and −5% tracking (Geist 800 for Developer, Fraunces italic for Travel, Nunito 900 for Kids); two-tone headings (claim in ink, continuation in ink-2); one idea per screen, 140px between sections, centred column ≤ 1120px; the Top islands nav with one filled CTA; CTAs = one filled pill with a specific verb + a text link with ›. Show the real app in a frame. No gradient text, no glass, no carousels.
+## Editorial paper (pages people read)
+Warm paper (#faf9f4, second paper #f0efe8), ink #20251f, hairlines, one accent. Newsreader 425 headlines (hero 44–74px) with the turn in accent italic; Geist body 18–20px, at most 35em wide. A plain header, a hero with words left and the real product right, then essay sections: heading left, prose right. No cards around everything, no big-number rows, no motion on scroll, no gradients or glass.

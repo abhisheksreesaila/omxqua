@@ -22,15 +22,17 @@ The full reference is `AGENTS.md`: every component with its markup, the shells, 
 Trying it out or prototyping: link it from jsDelivr, pinned to a tag (the fonts come along):
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/abhisheksreesaila/omxqua@v0.1.9/src/fonts.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/abhisheksreesaila/omxqua@v0.1.9/src/tokens.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/abhisheksreesaila/omxqua@v0.1.9/src/components.css">
-<script src="https://cdn.jsdelivr.net/gh/abhisheksreesaila/omxqua@v0.1.9/src/omxqua.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/abhisheksreesaila/omxqua@v0.2.0/src/fonts.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/abhisheksreesaila/omxqua@v0.2.0/src/tokens.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/abhisheksreesaila/omxqua@v0.2.0/src/components.css">
+<script src="https://cdn.jsdelivr.net/gh/abhisheksreesaila/omxqua@v0.2.0/src/omxqua.js" defer></script>
 ```
 
 Shipping it: vendor the files into the project so nothing loads from a third party. Copy `src/` and `fonts/` side by side (for example `static/omxqua/src` and `static/omxqua/fonts`), or run `bin/omxqua-sync <dest-dir> --ref <tag>` from a clone. Keep the four links in the same order.
 
 ## 3. Pick, then build
+
+**First: is it read or worked in?** A page people read (product page, article, report, profile, docs) is **Editorial paper**: link only `src/paper.css`, set `--accent`, and start from the skeleton in `AGENTS.md` §6. Everything below is for app screens.
 
 Ask, or decide from the brief, and say which you picked:
 

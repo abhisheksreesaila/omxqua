@@ -2,6 +2,13 @@
 
 All notable changes to omxqua. Versions follow [semver](https://semver.org); each release is a git tag.
 
+## v0.2.0 · 2026-12-23
+- **Editorial paper is the default for pages people read** (owner, 2026-12-23): `src/paper.css`, and `src/paper-dark.css` for a dark page. Warm paper, light Newsreader headlines, Geist body at 18 to 20 px, one accent, essay layout, no motion on scroll. App screens don't change.
+- **The loud landing layer is retired:** `docs/landing.html` stays for reference. The opt-in parts in `src/landing.css` still work, so flip compare and existing pages are unaffected.
+- **Changed:** `oq-read` now sets its body in Geist at 18 px (it was Inter at 16 px), to match paper. Inter still ships in `fonts/`.
+- The cover, the details and the research pages are on paper.
+- Tests: `tests/paper.test.cjs` (contrast on both papers and in the dark, the fonts it names, no motion on scroll, and that the guides name it as the default).
+
 ## v0.1.9 · 2026-11-28
 - **Flip compare** (opt in, owner 2026-11-18, from GitAway's "Why another travel site?": "they look so fluid … so smooth … I want this in my design language"): a landing page's before and after as a staggered spring hinge. `src/landing.css` (`.lp-flip`, `.lp-flip-switch` + `.lp-flip-thumb`, `.lp-flip-grid`, `.lp-flip-cell(.wide)`, `.lp-face.before` / `.lp-face.after`, `.lp-ic`, `.lp-spin`): each cell's two faces share one grid area; the outgoing face tips away on its bottom edge, the incoming swings down from its top edge, in 1400 px perspective, 90 ms apart per cell; opacity 450 ms, transform 800 ms, nothing else animates. Phone: one column, a full-width switch with 48 px targets. Reduced motion: instant, the spinner still. Rules in LANGUAGE.md (Pattern: Flip compare), markup in AGENTS §6, live in `docs/flip.html` (Night and Light).
 - **Tokens:** `--oq-spring-flip` (`cubic-bezier(.34, 1.4, .64, 1)`), `--oq-flip-dur` 800 ms, `--oq-flip-fade` 450 ms, `--oq-flip-stagger` 90 ms. The flip spring is the one overshooting spring besides the tap spring: about 10%, landing pages only, never in app UI (LANGUAGE.md, Motion). These are GitAway's own flip settings, kept as they are (owner, 2026-11-28).

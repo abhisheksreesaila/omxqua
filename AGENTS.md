@@ -45,7 +45,7 @@ A family sets surfaces, accent, data palette and character for Night and Light. 
 | `sticker` | kids | Nunito, chunky ledge shadows, buttons and tiles press down 4 px (`--oq-press: ledge`) | #4fb3ff / #1971c2 |
 | `crayon` | kids | Nunito, pastel tiles tinted with their own colour, berry accent, cards 28 | #ff8fb8 / #c2185b |
 
-**Reading mode:** add `oq-read` to the root of a page made for long reading (a story, report, grant write-up, landing copy) or to one reading section inside an app: Newsreader headings and big numbers, Inter body at 16 px, Geist Mono unchanged. It works with any family or skin. App UI stays on Geist.
+**Reading mode:** add `oq-read` to a long-reading section inside an app: Newsreader headings and big numbers, Geist body at 18 px, Geist Mono unchanged. It works with any family or skin. A whole page made for reading is Editorial paper instead (§6).
 
 **Picked looks (owner, 2026-10-21): Travel apps use `oq-skin-azulejo`; Kids apps use the base Playground (no skin class).** Coast, Golden hour, Sticker and Crayon stay available as alternates. Without a skin class you get the family's base look.
 
@@ -235,15 +235,27 @@ A near-black pill in both themes showing one live activity (icon or progress `.r
 - Reorder and filter keep identity (FLIP); live numbers update in place; the tap answers within 100 ms.
 - **Reduced motion:** `prefers-reduced-motion` turns every transition and animation into 150 ms; `omxqua.js` skips the press, the logo and every helper animation (elements still open in the right place).
 
-## 6. Landing layer (marketing pages)
+## 6. Editorial paper (pages people read)
 
-Same family, fonts and colours as the app, turned up: huge display type (hero `clamp(64px, 12vw, 168px)`), two-tone headings (claim in ink, continuation in `ink-2`), one idea per screen, 140 px between sections, motion only on scroll (words rise once, sections rise 28 px, the product frame unfolds, a read-along paragraph, numbers count up once), the real app live in an iframe (`showcase.html?bare=1&size=phone&screen=home&theme=…`; `landing.html` still frames the earlier three-app kit, `kit-v1.html`). `docs/landing.html` loads only `fonts.css` and `omxqua.js`; its CSS is its own (`.L` root). Three concepts, `?c=a|b|c`:
+The default for product pages, articles, reports, profiles and docs (owner, 2026-12-23). App screens keep the rules above. Reasons: LANGUAGE.md, Editorial paper. Link one file, set one accent:
 
-- **A · Statement:** Developer · Graphite, night, Geist 800.
-- **B · Editorial:** Travel · Azulejo, paper, Fraunces 500 italic hero + 300 numerals.
-- **C · Bento:** Kids · Sticker, light, Nunito 900, tiles holding live parts (Beacon, quest tiles, bars).
+```html
+<link rel="stylesheet" href="omxqua/src/paper.css">        <!-- fonts, colours, type, layout; needs nothing else -->
+<!-- dark page: also link omxqua/src/paper-dark.css after it -->
+<style>:root{--accent:#1d7443}</style>                      <!-- 4.5:1 on #faf9f4 and #f0efe8 -->
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast"><a class="brand" href="./">name</a><nav><a href="#how">How it works</a></nav><a class="solid" href="#get">Get it</a></header>
+<main id="main">
+<div class="wrap hero"><div><p class="label">what it is</p><h1>A real question, <em>with its turn in italic?</em></h1><p class="lede">…</p><p class="by">Designed and built by <a href="…">…</a>.</p></div><figure>the real thing</figure></div>
+<section class="tint" id="how"><div class="wrap essay"><div><p class="label">…</p><h2>…</h2></div><div class="prose"><p>…</p></div></div></section>
+</main>
+<footer class="wrap"><div class="row"><a href="…">…</a></div><p>licence, affiliation</p></footer>
+```
 
-Not on landing pages: gradients on text, glass, autoplay video with sound, carousels, cookie walls in front of the hero.
+Also in the file: `.three` (three short columns), `.index` (a contents list of links), `.rates` (a few measured numbers with their conditions), `.quote`, `.duo` (before and after), `.apps` (a gallery), `.tour` + `.seg` + `.read` (step through screens), `table`, `details`, `pre`. To put live omxqua parts on the page, link `components.css` **before** `paper.css` and wrap each part in its own `oq-root` element. `docs/index.html` does this.
+
+Not on these pages: motion on scroll, cards around everything, rows of big numbers, gradients, glass, uppercase labels, bold display type, autoplay video with sound, carousels. `docs/landing.html` holds the earlier loud layouts, for reference only.
 
 **Product page parts (opt in, `src/landing.css`, link it after components.css):** `lp-` classes coloured by `--lp-c` (default: the accent; set it per section or per layer). Rules in LANGUAGE.md, Pattern: Product page.
 
@@ -315,6 +327,7 @@ Live: `docs/product-page.html`.
 - 2026-11-18: Flip compare, from GitAway's "Why another travel site?" (owner: "they look so fluid … so smooth … I want this in my design language"): a staggered spring hinge for a landing page's before and after. `--oq-spring-flip` is the one overshooting spring, landing pages only. Overrides "only the fast spring overshoots" for that pattern only.
 - 2026-11-15: restrained glass and the sections pill, from GitAway (owner: "I like the restrained glass effect on the cards, and the navigation pattern"; Apple "does it too much"). `.oq-sky` + `.oq-glass` (frosted only over a sky, `.prose` for reading, never glass on glass, solid under reduced transparency) and `.oq-sections` + `.oq-account` for apps with 2 to 4 places. Overrides "no glass on cards" for cards over a sky only.
 - 2026-10-24: kept the crisp look (outlined fields, hairline rows, square mono badges, shadows on tonal buttons) over a softer tinted one; borrowed two things from it: chips without outlines (tinted, accent tint when on) and coloured icons (`.ic-tile`, coloured nav icons), tested at 3:1.
+- 2026-12-23: Editorial paper (Newsreader headlines on warm paper) is the default for pages people read; it replaces the loud landing layer and the black covers. App screens stay on Geist. Dark is a choice for one page (omxome).
 
 ## 9. Patterns in the showcase, not yet packaged
 

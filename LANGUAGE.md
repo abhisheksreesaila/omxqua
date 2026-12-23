@@ -37,7 +37,9 @@ An app only adds to the layer above it, never overrides it.
 ## Type
 One sans for words, one mono for numbers, ids, paths, commands and every source line; both ship with the app. Tabular, right-aligned numbers in tables. The default pair is **Geist + Geist Mono**. Owner, 2026-11-18: kept after seeing Figtree and Instrument Sans on the real product page, knowing Geist is common in AI-built UIs: it is the crispest and most geometric, and "it makes me feel something that others don't". Distinctiveness comes from the rest of the language, not from swapping the face. An app may pick another pair.
 
-**Reading mode** (`oq-read`, owner 2026-11-13): long reading (story pages, reports, grant write-ups, landing copy, an article inside an app) sets headings and big numbers in **Newsreader** (serif, optical sizes) and body in **Inter** at 16 px, line-height 1.6, about 68 characters a line. Mono stays Geist Mono. App UI (tables, toolbars, chips, settings) stays on Geist: dense screens read faster in it. One huge serif number may open a story page (`.oq-big`).
+**Which style, where** (owner, 2026-12-23): a page people **read** (product page, article, report, profile, docs) uses **Editorial paper**, below. A screen people **work in** (tables, toolbars, chips, settings) stays on Geist and the app rules, because dense screens read faster in it.
+
+**Reading mode** (`oq-read`): long reading inside an app (an article, a report, a help page) follows paper: headings and big numbers in **Newsreader**, body in Geist at 18 px, line-height 1.6, about 68 characters a line. The app keeps its own surfaces and accent. One huge serif number may open a story page (`.oq-big`).
 
 ## Colour
 - **One accent per app**, set by its family (below) or `oq-app-ink | teal | amber | violet | sage | rose`. `ink` is near-black in Light, near-white in Night. The accent fills the one loud button per screen and the focus ring, nothing else.
@@ -145,18 +147,18 @@ Patterns (sidebars, tab bars, segmented controls, sheets, a status pill) are con
 - **Field = ours + a floating label** (borrowed from Material's outlined field): the label sits inside like a placeholder and floats up into a gap in the border on focus or when filled (200 ms, decelerating). Error: border and label turn `bad`, the sentence stays below. A leading icon (search) moves the label with it. No filled/underlined fields.
 - **Close button:** one component, `.xbtn`: a 32 px circle, `x` icon 16 px dead centre, tinted state layer. Top-right, centred on the title line (in a 20 px-padded dialog: 14 px from top and right). Never a text "✕" glyph.
 
-## Landing layer (marketing pages)
-Same family, fonts and colours as the app, turned up: the app is quiet and dense, the landing page is loud, huge and moves with the scroll. Live: `docs/landing.html` (A Statement, B Editorial, C Bento).
-- **Type:** the family's display font at hero 64–168 px (`clamp(64px, 12vw, 168px)`), section titles 40–88 px, line-height ≤ 1, tracking −4.5 to −5.5 %. Body 19 px, ledes 22–30 px. Geist 800 (Developer), Fraunces 500 italic hero + 300 numerals (Travel), Nunito 900 (Kids). Fonts self-hosted, never a font CDN.
-- **Two-tone headings:** the claim in ink, its continuation in `ink-2` ("A million rows. *Under a millisecond.*").
-- **One idea per screen,** 140 px between sections, centred column ≤ 1120 px.
-- **Nav:** the app's Top islands, lighter: brand left, a pill of section links centre, one filled CTA right; solid background (no blur).
-- **CTAs:** one filled pill with a specific verb + a text link with `›`.
-- **Motion happens on scroll, never on idle:** the hero's words rise in once (staggered, ~70 ms apart); sections rise 28 px as they enter; the product frame unfolds (scale 0.82 → 1, corners 40 → 14 px) while sticky; one read-along paragraph lights up word by word; numbers count up once. Reduced motion: everything static and visible.
-- **Show the real app,** live in a frame (`docs/showcase.html?bare=1&screen=home&theme=…`), never a fake screenshot. Bento tiles hold real components (Beacon, quest tiles, charts).
-- **Gradient syntax is fine for solid fills and loading states** (a slider track filled to its value, a skeleton shimmer); the ban is on decorative colour gradients on chrome or text.
-- **One exception, landing pages only** (owner, 2026-11-11, "a tinge of gradient" in the hero): a soft radial tint of the product colour behind content (the hero, the biggest number, the Beyond column, a sister product). Never on text, buttons or nav. See Pattern: Product page.
-- **Not on landing pages:** gradients on text, glass, autoplay video with sound, carousels, cookie walls in front of the hero.
+## Editorial paper (the default for pages people read)
+Picked by the owner on 2026-12-22 for omxlabs.tech ("it is not readable, it has to be more editorial in nature"), and made the default on 2026-12-23. It replaces the loud landing layer (hero type to 168 px, black pages, words that rise on scroll). Files: `src/paper.css`, and `src/paper-dark.css` for a dark page. Live: the omxqua cover (`docs/index.html`) and omxlabs.tech.
+- **Colour:** warm paper `#faf9f4`, a second paper `#f0efe8` for every other section, ink `#20251f`, muted `#545b54`, hairlines `#cfcec4`. **One accent per page** (`--accent`), dark enough for 4.5:1 on both papers. It colours the small label, the italic words, links and one or two numbers.
+- **Type:** headlines in Newsreader 425, never bold: hero 44 to 74 px, sections 36 to 62 px. The turn of the headline is in italic, in the accent. Body is Geist, 18 to 20 px at 1.6 to 1.66, no wider than 35 em. Nothing a person has to read is smaller than 14.5 px; the mono label (12.5 px) only names a section.
+- **Layout:** a header with the name, two or three links and one button; a hero with words on the left and the real thing on the right; then essay sections, heading on the left and one column of prose on the right. Sections are divided by a change of paper, not by cards.
+- **Words:** headlines are real questions or plain claims. Write as a person ("I"), in short words, and say what doesn't work yet. Every page names its author.
+- **Show the real thing,** live or as a real screenshot, and let the reader step through it. Label sample data.
+- **Motion:** only what the reader causes. Nothing rises, counts or unfolds on scroll, and everything is there without JavaScript.
+- **Dark:** a choice for one page, warm brown (`#171310`), never plain black. Same type and layout.
+- **Not here:** cards around everything, rows of big numbers, gradients, glass, uppercase labels, carousels, self-praise.
+
+The earlier loud layouts stay in `docs/landing.html` for reference. Don't start a new page from them.
 
 ## Pattern: Explore (opt in)
 For asking questions of data (omxplorer, finxplorer).
@@ -172,8 +174,8 @@ For watching and running things (mxconsole, abode).
 3. No editable sentence on action forms (owner, 2026-10-20: it read as "very weird" on Serve a model). An action form is a normal form: a pick-list of options with fit badges, segmented controls for settings, a labelled meter for the cost (memory, quota), and a footer with a one-line plain summary + the one filled button with a specific verb. The CLI twin is the source line under it.
 4. One signature moment per page; the rest stays quiet.
 
-## Pattern: Product page (opt in)
-For a product's landing page (omxlabs.tech, 2026-11-11). Parts in `src/landing.css` (`lp-` classes, coloured by `--lp-c`), motion in `omxqua.js`. Borrowed principles from nuitee.com, kept our own look.
+## Pattern: Product page parts (opt in)
+Drawings, roadmap and flip compare for a page that needs one of them; the page itself is Editorial paper. omxlabs.tech used the whole pattern from 2026-11-11 to 2026-12-22. Parts in `src/landing.css` (`lp-` classes, coloured by `--lp-c`), motion in `omxqua.js`. Borrowed principles from nuitee.com, kept our own look.
 1. **The order:** say what it is once, in plain words (explain a technical word once, then stop repeating it) → three primary features under one theme → secondary features as numbers → what someone known said → Now / Next / Beyond → under the hood.
 2. **Hero:** a tint of the product colour behind the words (`.lp-hero`) and a faint line wave in a masked band at the bottom, never crossing the text (`.lp-wave` + `Omxqua.lineWave`).
 3. **Features as line drawings that blend into the page** (`.lp-feat` rows alternating sides, `.lp-gfx` with no box): thin lines, chips, travelling dots, one caption line. **The drawing shows only what the feature does,** never today's problem path, and **each feature gets its own shape** (a chip, a fan of tools, a real sheet), so three drawings never look alike. Real screenshots cropped into the drawing beat invented ones. They move only while on screen (`Omxqua.playOnView`); under reduced motion they're still.
