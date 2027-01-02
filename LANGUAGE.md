@@ -161,7 +161,7 @@ Picked by the owner on 2026-12-22 for omxlabs.tech ("it is not readable, it has 
 The earlier loud layouts stay in `docs/landing.html` for reference. Don't start a new page from them.
 
 ## Pattern: Explore (opt in)
-For asking questions of data (omxplorer, finxplorer).
+For asking questions of data (omxplore, finxplorer).
 1. The sentence is the interface: one editable plain-English sentence per view; voice, typing and taps all edit it. Max 6 slots a line; the rest folds into one "where…" slot. Slot pickers are gentle-tier popovers.
 2. Offer the next move: 3–6 chips phrased as edits, plus a `Changed:` line.
 3. The toolbar inserts; the inspector configures and shows only controls that apply.
